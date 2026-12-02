@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Publory - ফ্রি ওয়েবসাইট হোস্টিং</title>
   <style>
-    /* বেসিক সিএসএস ডিজাইন (আপনি পরে সুন্দর করতে পারবেন) */
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f3f4f6; margin: 0; padding: 20px; }
     .container { max-width: 700px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
     h1 { color: #1f2937; text-align: center; margin-bottom: 10px; }
@@ -19,7 +18,6 @@
     .success { background: #d1fae5; color: #065f46; border: 1px solid #10b981; }
     .error { background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
     
-    /* অ্যাডমিন প্যানেল ও অন্যান্য পেজের জন্য */
     .hidden { display: none !important; }
     table { width: 100%; border-collapse: collapse; margin-top: 20px; }
     th, td { border: 1px solid #e5e7eb; padding: 12px; text-align: left; }
@@ -27,6 +25,10 @@
     iframe { width: 100%; height: 80vh; border: 1px solid #ccc; border-radius: 8px; margin-top: 20px; }
     .link-box { background: #eff6ff; padding: 15px; border: 1px solid #3b82f6; border-radius: 5px; margin-top: 15px; word-wrap: break-word; }
     .link-box a { color: #1d4ed8; font-weight: bold; font-size: 18px; }
+    
+    .footer { text-align: center; margin-top: 30px; font-size: 14px; }
+    .footer a { color: #9ca3af; text-decoration: none; }
+    .footer a:hover { color: #4b5563; text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -45,6 +47,10 @@
 
     <button id="uploadBtn">আপলোড করুন</button>
     <div id="result"></div>
+
+    <div class="footer">
+      <a href="#admin">🔐 Admin Login</a>
+    </div>
   </div>
 
   <!-- ==================== ২. ভিউয়ার পেজ (লিংকে চাপ দিলে ইউজারের সাইট দেখাবে) ==================== -->
@@ -52,9 +58,13 @@
     <h2 id="viewTitle" style="text-align: center;">সাইট লোড হচ্ছে...</h2>
     <div id="viewLoading" style="text-align: center; margin: 50px;">⏳ অপেক্ষা করুন...</div>
     <iframe id="userSiteFrame" class="hidden" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+    
+    <div style="text-align: center; margin-top: 15px;">
+      <a href="#" style="color: #2563eb; text-decoration: none;">&larr; নতুন সাইট তৈরি করুন</a>
+    </div>
   </div>
 
-  <!-- ==================== ৩. অ্যাডমিন প্যানেল ==================== -->
+  <!-- ==================== ৩. অ্যাডমিন প্যানেল (আপনার জন্য) ==================== -->
   <div id="page-admin" class="container hidden">
     <h1>🔐 Admin Panel</h1>
     
@@ -64,10 +74,15 @@
       <input type="password" id="adminPass" placeholder="পাসওয়ার্ড">
       <button id="loginBtn">লগইন করুন</button>
       <div id="loginError" style="color: red; margin-top: 10px;"></div>
+      <div style="text-align: center; margin-top: 15px;"><a href="#" style="color: gray; text-decoration: none;">&larr; হোমে ফিরে যান</a></div>
     </div>
 
     <div id="panelSection" class="hidden">
-      <h2>সব সাইটের তালিকা</h2>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h2>সব সাইটের তালিকা</h2>
+        <a href="#" id="logoutBtn" style="color: red; text-decoration: none; font-weight: bold;">লগআউট / হোমে যান</a>
+      </div>
+      
       <table>
         <thead>
           <tr>
@@ -87,12 +102,10 @@
 
   <!-- ==================== মূল জাভাস্ক্রিপ্ট ==================== -->
   <script type="module">
-    // Firebase SDK ইম্পোর্ট (CDN থেকে)
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getDatabase, ref, set, get, child, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
-    // আপনার Firebase কনফিগ
     const firebaseConfig = {
       apiKey: "AIzaSyAcNP6lvA9hiigmbnDttT3Yi6S7QhCKkfA",
       authDomain: "web-hosting-62c54.firebaseapp.com",
@@ -103,18 +116,13 @@
       appId: "1:597142645426:web:93ca5fc9c8786122ca77ab"
     };
 
-    // Initialize Firebase
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
     const auth = getAuth(app);
 
-    // ==========================================
-    // রাউটিং সিস্টেম (Hash Routing)
-    // ==========================================
     function router() {
       const hash = window.location.hash || '#home';
       
-      // সব পেজ লুকিয়ে ফেলি
       document.getElementById('page-home').classList.add('hidden');
       document.getElementById('page-view').classList.add('hidden');
       document.getElementById('page-admin').classList.add('hidden');
@@ -129,13 +137,10 @@
       }
     }
 
-    // পেজ লোড হলে এবং Hash পরিবর্তন হলে রাউটার কল হবে
     window.addEventListener('hashchange', router);
     window.addEventListener('load', router);
 
-    // ==========================================
-    // ১. আপলোড লজিক (Home)
-    // ==========================================
+    // ১. আপলোড লজিক
     document.getElementById('uploadBtn').addEventListener('click', async () => {
       const nameInput = document.getElementById('siteName');
       const htmlInput = document.getElementById('htmlCode');
@@ -159,20 +164,17 @@
 
       try {
         const dbRef = ref(db);
-        // চেক করা নামটি আগে থেকে আছে কিনা
         const snapshot = await get(child(dbRef, `sites/${name}`));
         
         if (snapshot.exists()) {
           showResult("❌ দুঃখিত, এই নামটি আগেই নেওয়া হয়েছে। অন্য নাম দিন।", "error", resultDiv);
         } else {
-          // ডাটাবেসে সেভ করা
           await set(ref(db, 'sites/' + name), {
             html: html,
             createdAt: Date.now(),
             paid: false
           });
           
-          // ✅ লিংক তৈরি করা (আপনার রিকোয়েস্ট অনুযায়ী)
           const baseUrl = window.location.href.split('#')[0];
           const finalLink = `${baseUrl}#view?id=${name}`;
           
@@ -182,7 +184,6 @@
             <div class="link-box">
               <a href="${finalLink}" target="_blank">${finalLink}</a>
             </div>
-            <p style="margin-top:10px; font-size:14px;">(লিংকে ক্লিক করে আপনার সাইটটি লাইভ দেখতে পারবেন)</p>
           `;
           resultDiv.className = "success";
           resultDiv.style.display = 'block';
@@ -204,9 +205,7 @@
       element.style.display = 'block';
     }
 
-    // ==========================================
-    // ২. ভিউয়ার লজিক (View)
-    // ==========================================
+    // ২. ভিউয়ার লজিক
     async function loadViewerSite() {
       const hash = window.location.hash;
       const urlParams = new URLSearchParams(hash.split('?')[1]);
@@ -233,7 +232,7 @@
         if (snapshot.exists()) {
           const data = snapshot.val();
           title.innerText = `${siteId} - Publory`;
-          iframe.srcdoc = data.html; // HTML লোড
+          iframe.srcdoc = data.html; 
           iframe.classList.remove('hidden');
           loading.classList.add('hidden');
         } else {
@@ -246,9 +245,7 @@
       }
     }
 
-    // ==========================================
-    // ৩. অ্যাডমিন প্যানেল লজিক (Admin)
-    // ==========================================
+    // ৩. অ্যাডমিন লজিক
     document.getElementById('loginBtn').addEventListener('click', async () => {
       const email = document.getElementById('adminEmail').value;
       const password = document.getElementById('adminPass').value;
@@ -275,6 +272,15 @@
         loginBtn.innerText = "লগইন করুন";
         loginBtn.disabled = false;
       }
+    });
+
+    document.getElementById('logoutBtn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      signOut(auth).then(() => {
+        document.getElementById('panelSection').classList.add('hidden');
+        document.getElementById('loginSection').classList.remove('hidden');
+        window.location.hash = '';
+      });
     });
 
     async function loadAdminData() {
@@ -313,12 +319,11 @@
       }
     }
 
-    // গ্লোবাল ফাংশন (অ্যাডমিন প্যানেল থেকে কল করার জন্য)
     window.markPaid = async function(siteId) {
-      if(!confirm`আপনি কি নিশ্চিত ${siteId} সাইটটিকে Paid হিসেবে মার্ক করতে চান?`)) return;
+      if(!confirm(`আপনি কি নিশ্চিত ${siteId} সাইটটিকে Paid হিসেবে মার্ক করতে চান?`)) return;
       try {
         await update(ref(db, `sites/${siteId}`), { paid: true });
-        loadAdminData(); // টেবিল রিফ্রেশ
+        loadAdminData();
       } catch (error) {
         alert("সমস্যা: " + error.message);
       }
