@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publory - ফ্রি ওয়েবসাইট হোস্টিং</title>
+  <style>
+    /* বেসিক সিএসএস ডিজাইন (আপনি পরে সুন্দর করতে পারবেন) */
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f3f4f6; margin: 0; padding: 20px; }
+    .container { max-width: 700px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    h1 { color: #1f2937; text-align: center; margin-bottom: 10px; }
+    p.subtitle { text-align: center; color: #6b7280; margin-top: 0; margin-bottom: 25px; }
+    label { font-weight: bold; display: block; margin-top: 15px; color: #374151; }
+    input, textarea { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #d1d5db; border-radius: 5px; box-sizing: border-box; font-family: monospace; }
+    textarea { height: 200px; resize: vertical; }
+    button { width: 100%; padding: 12px; background: #2563eb; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; margin-top: 20px; font-weight: bold; transition: 0.3s; }
+    button:hover { background: #1d4ed8; }
+    #result { margin-top: 20px; padding: 15px; border-radius: 5px; display: none; word-break: break-all; }
+    .success { background: #d1fae5; color: #065f46; border: 1px solid #10b981; }
+    .error { background: #fee2e2; color: #991b1b; border: 1px solid #ef4444; }
+    
+    /* অ্যাডমিন প্যানেল ও অন্যান্য পেজের জন্য */
+    .hidden { display: none !important; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #e5e7eb; padding: 12px; text-align: left; }
+    th { background: #f9fafb; }
+    iframe { width: 100%; height: 80vh; border: 1px solid #ccc; border-radius: 8px; margin-top: 20px; }
+    .link-box { background: #eff6ff; padding: 15px; border: 1px solid #3b82f6; border-radius: 5px; margin-top: 15px; word-wrap: break-word; }
+    .link-box a { color: #1d4ed8; font-weight: bold; font-size: 18px; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== ১. মেইন পেজ (ইউজার আপলোড করবে) ==================== -->
+  <div id="page-home" class="container">
+    <h1>🌐 Publory</h1>
+    <p class="subtitle">আপনার HTML কোড দিন, ফ্রি লিংক পান।</p>
+
+    <label>সাইটের নাম (ইংরেজি ছোট হাতের):</label>
+    <input type="text" id="siteName" placeholder="যেমন: rahim" pattern="[a-z0-9-]+" title="শুধু ছোট হাতের ইংরেজি, সংখ্যা এবং ড্যাশ ব্যবহার করুন">
+    <small style="color: gray;">আপনার ওয়েবসাইটের লিংক হবে: .../#view?id=আপনার_নাম</small>
+
+    <label>আপনার HTML কোড:</label>
+    <textarea id="htmlCode" placeholder="<html><body><h1>Hello World</h1></body></html>"></textarea>
+
+    <button id="uploadBtn">আপলোড করুন</button>
+    <div id="result"></div>
+  </div>
+
+  <!-- ==================== ২. ভিউয়ার পেজ (লিংকে চাপ দিলে ইউজারের সাইট দেখাবে) ==================== -->
+  <div id="page-view" class="container hidden" style="max-width: 1000px;">
+    <h2 id="viewTitle" style="text-align: center;">সাইট লোড হচ্ছে...</h2>
+    <div id="viewLoading" style="text-align: center; margin: 50px;">⏳ অপেক্ষা করুন...</div>
+    <iframe id="userSiteFrame" class="hidden" sandbox="allow-scripts allow-forms allow-modals"></iframe>
+  </div>
+
+  <!-- ==================== ৩. অ্যাডমিন প্যানেল ==================== -->
+  <div id="page-admin" class="container hidden">
+    <h1>🔐 Admin Panel</h1>
+    
+    <div id="loginSection">
+      <p>Firebase Authentication এ তৈরি করা আপনার ইমেইল ও পাসওয়ার্ড দিন।</p>
+      <input type="email" id="adminEmail" placeholder="admin@example.com">
+      <input type="password" id="adminPass" placeholder="পাসওয়ার্ড">
+      <button id="loginBtn">লগইন করুন</button>
+      <div id="loginError" style="color: red; margin-top: 10px;"></div>
+    </div>
+
+    <div id="panelSection" class="hidden">
+      <h2>সব সাইটের তালিকা</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>সাইটের নাম</th>
+            <th>তারিখ</th>
+            <th>পেমেন্ট</th>
+            <th>অ্যাকশন</th>
+          </tr>
+        </thead>
+        <tbody id="sitesTableBody">
+          <tr><td colspan="4">লোড হচ্ছে...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <!-- ==================== মূল জাভাস্ক্রিপ্ট ==================== -->
+  <script type="module">
+    // Firebase SDK ইম্পোর্ট (CDN থেকে)
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getDatabase, ref, set, get, child, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    // আপনার Firebase কনফিগ
+    const firebaseConfig = {
+      apiKey: "AIzaSyAcNP6lvA9hiigmbnDttT3Yi6S7QhCKkfA",
+      authDomain: "web-hosting-62c54.firebaseapp.com",
+      databaseURL: "https://web-hosting-62c54-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "web-hosting-62c54",
+      storageBucket: "web-hosting-62c54.firebasestorage.app",
+      messagingSenderId: "597142645426",
+      appId: "1:597142645426:web:93ca5fc9c8786122ca77ab"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const auth = getAuth(app);
+
+    // ==========================================
+    // রাউটিং সিস্টেম (Hash Routing)
+    // ==========================================
+    function router() {
+      const hash = window.location.hash || '#home';
+      
+      // সব পেজ লুকিয়ে ফেলি
+      document.getElementById('page-home').classList.add('hidden');
+      document.getElementById('page-view').classList.add('hidden');
+      document.getElementById('page-admin').classList.add('hidden');
+
+      if (hash.startsWith('#view')) {
+        document.getElementById('page-view').classList.remove('hidden');
+        loadViewerSite();
+      } else if (hash === '#admin') {
+        document.getElementById('page-admin').classList.remove('hidden');
+      } else {
+        document.getElementById('page-home').classList.remove('hidden');
+      }
+    }
+
+    // পেজ লোড হলে এবং Hash পরিবর্তন হলে রাউটার কল হবে
+    window.addEventListener('hashchange', router);
+    window.addEventListener('load', router);
+
+    // ==========================================
+    // ১. আপলোড লজিক (Home)
+    // ==========================================
+    document.getElementById('uploadBtn').addEventListener('click', async () => {
+      const nameInput = document.getElementById('siteName');
+      const htmlInput = document.getElementById('htmlCode');
+      const resultDiv = document.getElementById('result');
+      const btn = document.getElementById('uploadBtn');
+      
+      const name = nameInput.value.trim().toLowerCase();
+      const html = htmlInput.value.trim();
+
+      if (!name || !html) {
+        showResult("❌ নাম এবং HTML কোড দুটোই দিন।", "error", resultDiv);
+        return;
+      }
+      if (!/^[a-z0-9-]+$/.test(name)) {
+        showResult("❌ নামে শুধু ছোট হাতের a-z, 0-9 এবং - ব্যবহার করুন।", "error", resultDiv);
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = "সেভ হচ্ছে...";
+
+      try {
+        const dbRef = ref(db);
+        // চেক করা নামটি আগে থেকে আছে কিনা
+        const snapshot = await get(child(dbRef, `sites/${name}`));
+        
+        if (snapshot.exists()) {
+          showResult("❌ দুঃখিত, এই নামটি আগেই নেওয়া হয়েছে। অন্য নাম দিন।", "error", resultDiv);
+        } else {
+          // ডাটাবেসে সেভ করা
+          await set(ref(db, 'sites/' + name), {
+            html: html,
+            createdAt: Date.now(),
+            paid: false
+          });
+          
+          // ✅ লিংক তৈরি করা (আপনার রিকোয়েস্ট অনুযায়ী)
+          const baseUrl = window.location.href.split('#')[0];
+          const finalLink = `${baseUrl}#view?id=${name}`;
+          
+          resultDiv.innerHTML = `
+            <h3>🎉 অভিনন্দন! আপনার ওয়েবসাইট তৈরি হয়েছে।</h3>
+            <p>নিচের লিংকটি কপি করে আপনার বন্ধুদের সাথে শেয়ার করুন:</p>
+            <div class="link-box">
+              <a href="${finalLink}" target="_blank">${finalLink}</a>
+            </div>
+            <p style="margin-top:10px; font-size:14px;">(লিংকে ক্লিক করে আপনার সাইটটি লাইভ দেখতে পারবেন)</p>
+          `;
+          resultDiv.className = "success";
+          resultDiv.style.display = 'block';
+          
+          nameInput.value = '';
+          htmlInput.value = '';
+        }
+      } catch (error) {
+        showResult("❌ সমস্যা হয়েছে: " + error.message, "error", resultDiv);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "আপলোড করুন";
+      }
+    });
+
+    function showResult(msg, type, element) {
+      element.innerHTML = msg;
+      element.className = type;
+      element.style.display = 'block';
+    }
+
+    // ==========================================
+    // ২. ভিউয়ার লজিক (View)
+    // ==========================================
+    async function loadViewerSite() {
+      const hash = window.location.hash;
+      const urlParams = new URLSearchParams(hash.split('?')[1]);
+      const siteId = urlParams.get('id');
+
+      const iframe = document.getElementById('userSiteFrame');
+      const loading = document.getElementById('viewLoading');
+      const title = document.getElementById('viewTitle');
+
+      if (!siteId) {
+        title.innerText = "❌ কোনো সাইট আইডি দেওয়া হয়নি।";
+        loading.classList.add('hidden');
+        return;
+      }
+
+      title.innerText = `লোড হচ্ছে: ${siteId}`;
+      loading.classList.remove('hidden');
+      iframe.classList.add('hidden');
+
+      try {
+        const dbRef = ref(db);
+        const snapshot = await get(child(dbRef, `sites/${siteId}`));
+        
+        if (snapshot.exists()) {
+          const data = snapshot.val();
+          title.innerText = `${siteId} - Publory`;
+          iframe.srcdoc = data.html; // HTML লোড
+          iframe.classList.remove('hidden');
+          loading.classList.add('hidden');
+        } else {
+          title.innerText = "❌ দুঃখিত!";
+          loading.innerHTML = "এই নামে কোনো সাইট পাওয়া যায়নি।";
+        }
+      } catch (error) {
+        title.innerText = "❌ সমস্যা হয়েছে";
+        loading.innerHTML = error.message;
+      }
+    }
+
+    // ==========================================
+    // ৩. অ্যাডমিন প্যানেল লজিক (Admin)
+    // ==========================================
+    document.getElementById('loginBtn').addEventListener('click', async () => {
+      const email = document.getElementById('adminEmail').value;
+      const password = document.getElementById('adminPass').value;
+      const errorDiv = document.getElementById('loginError');
+      const loginBtn = document.getElementById('loginBtn');
+
+      if (!email || !password) {
+        errorDiv.innerText = "ইমেইল এবং পাসওয়ার্ড দিন।";
+        return;
+      }
+
+      loginBtn.innerText = "লগইন হচ্ছে...";
+      loginBtn.disabled = true;
+      errorDiv.innerText = "";
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        document.getElementById('loginSection').classList.add('hidden');
+        document.getElementById('panelSection').classList.remove('hidden');
+        loadAdminData();
+      } catch (error) {
+        errorDiv.innerText = "লগইন ব্যর্থ: " + error.message;
+      } finally {
+        loginBtn.innerText = "লগইন করুন";
+        loginBtn.disabled = false;
+      }
+    });
+
+    async function loadAdminData() {
+      const tbody = document.getElementById('sitesTableBody');
+      tbody.innerHTML = '<tr><td colspan="4">লোড হচ্ছে...</td></tr>';
+      
+      try {
+        const dbRef = ref(db, 'sites');
+        const snapshot = await get(dbRef);
+        
+        if (snapshot.exists()) {
+          tbody.innerHTML = '';
+          const sites = snapshot.val();
+          
+          Object.keys(sites).forEach(key => {
+            const site = sites[key];
+            const tr = document.createElement('tr');
+            const baseUrl = window.location.href.split('#')[0];
+            const siteLink = `${baseUrl}#view?id=${key}`;
+            
+            tr.innerHTML = `
+              <td><a href="${siteLink}" target="_blank">${key}</a></td>
+              <td>${new Date(site.createdAt).toLocaleDateString()}</td>
+              <td>${site.paid ? '✅ Paid' : '❌ Unpaid'}</td>
+              <td>
+                ${!site.paid ? `<button onclick="markPaid('${key}')" style="background:#10b981; padding: 5px 10px; margin:0; font-size:14px; width:auto;">Paid করুন</button>` : 'Done'}
+              </td>
+            `;
+            tbody.appendChild(tr);
+          });
+        } else {
+          tbody.innerHTML = '<tr><td colspan="4">কোনো সাইট এখনো তৈরি হয়নি।</td></tr>';
+        }
+      } catch (error) {
+        tbody.innerHTML = `<tr><td colspan="4">ডাটা লোড ব্যর্থ: ${error.message}</td></tr>`;
+      }
+    }
+
+    // গ্লোবাল ফাংশন (অ্যাডমিন প্যানেল থেকে কল করার জন্য)
+    window.markPaid = async function(siteId) {
+      if(!confirm`আপনি কি নিশ্চিত ${siteId} সাইটটিকে Paid হিসেবে মার্ক করতে চান?`)) return;
+      try {
+        await update(ref(db, `sites/${siteId}`), { paid: true });
+        loadAdminData(); // টেবিল রিফ্রেশ
+      } catch (error) {
+        alert("সমস্যা: " + error.message);
+      }
+    }
+  </script>
+</body>
+</html>
