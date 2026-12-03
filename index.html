@@ -46,7 +46,7 @@
 
     <label>সাইটের নাম (ইংরেজি ছোট হাতের):</label>
     <input type="text" id="siteName" placeholder="যেমন: rahim" pattern="[a-z0-9-]+" title="শুধু ছোট হাতের ইংরেজি, সংখ্যা এবং ড্যাশ ব্যবহার করুন">
-    <small style="color: gray;">আপনার ওয়েবসাইটের লিংক হবে: .../#view?id=আপনার_নাম</small>
+    <small style="color: gray;">আপনার ওয়েবসাইটের লিংক হবে: আপনার_নাম.meghnin</small>
 
     <label>আপনার HTML কোড:</label>
     <textarea id="htmlCode" placeholder="<html><body><h1>Hello World</h1></body></html>"></textarea>
@@ -129,7 +129,7 @@
 
       if (hash.startsWith('#view')) {
         document.getElementById('page-view').classList.remove('hidden');
-        // পেজের স্ক্রলিং বন্ধ করা হচ্ছে যাতে ফুল স্ক্রিন ভালো দেখায়
+        // পেজের স্ক্রলিং বন্ধ করা হচ্ছে যাতে ফুল স্ক্রিন ভালো দেখায়
         document.body.style.overflow = 'hidden'; 
         loadViewerSite();
       } else if (hash === '#admin') {
@@ -171,7 +171,7 @@
         const snapshot = await get(child(dbRef, `sites/${name}`));
         
         if (snapshot.exists()) {
-          showResult("❌ দুঃখিত, এই নামটি আগেই নেওয়া হয়েছে। অন্য নাম দিন।", "error", resultDiv);
+          showResult("❌ দুঃখিত, এই নামটি আগেই নেওয়া হয়েছে। অন্য নাম দিন।", "error", resultDiv);
         } else {
           await set(ref(db, 'sites/' + name), {
             html: html,
@@ -181,12 +181,14 @@
           
           const baseUrl = window.location.href.split('#')[0];
           const finalLink = `${baseUrl}#view?id=${name}`;
+          // ব্যবহারকারীর সামনে সুন্দরভাবে name.meghnin দেখানো হচ্ছে
+          const displayLink = `${name}.meghnin`;
           
           resultDiv.innerHTML = `
-            <h3>🎉 অভিনন্দন! আপনার ওয়েবসাইট তৈরি হয়েছে।</h3>
-            <p>নিচের লিংকটি কপি করে আপনার বন্ধুদের সাথে শেয়ার করুন:</p>
+            <h3>🎉 অভিনন্দন! আপনার ওয়েবসাইট তৈরি হয়েছে।</h3>
+            <p>নিচের লিংকটি কপি করে আপনার বন্ধুদের সাথে শেয়ার করুন:</p>
             <div class="link-box">
-              <a href="${finalLink}" target="_blank">${finalLink}</a>
+              <a href="${finalLink}" target="_blank">${displayLink}</a>
             </div>
           `;
           resultDiv.className = "success";
@@ -196,7 +198,7 @@
           htmlInput.value = '';
         }
       } catch (error) {
-        showResult("❌ সমস্যা হয়েছে: " + error.message, "error", resultDiv);
+        showResult("❌ সমস্যা হয়েছে: " + error.message, "error", resultDiv);
       } finally {
         btn.disabled = false;
         btn.innerText = "আপলোড করুন";
@@ -209,7 +211,7 @@
       element.style.display = 'block';
     }
 
-    // ২. ভিউয়ার লজিক (কোনো টাইটেল ছাড়া, একদম সাইলেন্টলি লোড হবে)
+    // ২. ভিউয়ার লজিক (কোনো টাইটেল ছাড়া, একদম সাইলেন্টলি লোড হবে)
     async function loadViewerSite() {
       const hash = window.location.hash;
       const urlParams = new URLSearchParams(hash.split('?')[1]);
@@ -219,7 +221,7 @@
       const loading = document.getElementById('viewLoading');
 
       if (!siteId) {
-        loading.innerText = "❌ কোনো সাইট আইডি দেওয়া হয়নি।";
+        loading.innerText = "❌ কোনো সাইট আইডি দেওয়া হয়নি।";
         return;
       }
 
@@ -232,16 +234,16 @@
         
         if (snapshot.exists()) {
           const data = snapshot.val();
-          // টাইটেল পরিবর্তন করে ইউজারের সাইটের নাম দেওয়া হচ্ছে
+          // টাইটেল পরিবর্তন করে ইউজারের সাইটের নাম দেওয়া হচ্ছে
           document.title = siteId; 
           iframe.srcdoc = data.html; 
           iframe.classList.remove('hidden');
           loading.classList.add('hidden');
         } else {
-          loading.innerText = "❌ দুঃখিত! এই নামে কোনো সাইট পাওয়া যায়নি।";
+          loading.innerText = "❌ দুঃখিত! এই নামে কোনো সাইট পাওয়া যায়নি।";
         }
       } catch (error) {
-        loading.innerText = "❌ সমস্যা হয়েছে: " + error.message;
+        loading.innerText = "❌ সমস্যা হয়েছে: " + error.message;
       }
     }
 
@@ -253,7 +255,7 @@
       const loginBtn = document.getElementById('loginBtn');
 
       if (!email || !password) {
-        errorDiv.innerText = "ইমেইল এবং পাসওয়ার্ড দিন।";
+        errorDiv.innerText = "ইমেইল এবং পাসওয়ার্ড দিন।";
         return;
       }
 
@@ -312,7 +314,7 @@
             tbody.appendChild(tr);
           });
         } else {
-          tbody.innerHTML = '<tr><td colspan="4">কোনো সাইট এখনো তৈরি হয়নি।</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="4">কোনো সাইট এখনো তৈরি হয়নি।</td></tr>';
         }
       } catch (error) {
         tbody.innerHTML = `<tr><td colspan="4">ডাটা লোড ব্যর্থ: ${error.message}</td></tr>`;
