@@ -25,7 +25,8 @@
     th { background: #f9fafb; }
     
     .link-box { background: #eff6ff; padding: 15px; border: 1px solid #3b82f6; border-radius: 5px; margin-top: 15px; word-wrap: break-word; }
-    .link-box a { color: #1d4ed8; font-weight: bold; font-size: 18px; }
+    .link-box a { color: #1d4ed8; font-weight: bold; font-size: 18px; text-decoration: none; }
+    .link-box a:hover { text-decoration: underline; }
     
     .footer { text-align: center; margin-top: 30px; font-size: 14px; }
     .footer a { color: #9ca3af; text-decoration: none; }
@@ -179,16 +180,16 @@
             paid: false
           });
           
+          // এখানে আপনার চাহিদা অনুযায়ী লিংক সেট করা হয়েছে
           const baseUrl = window.location.href.split('#')[0];
           const finalLink = `${baseUrl}#view?id=${name}`;
-          // ব্যবহারকারীর সামনে সুন্দরভাবে name.meghnin দেখানো হচ্ছে
-          const displayLink = `${name}.meghnin`;
           
           resultDiv.innerHTML = `
             <h3>🎉 অভিনন্দন! আপনার ওয়েবসাইট তৈরি হয়েছে।</h3>
             <p>নিচের লিংকটি কপি করে আপনার বন্ধুদের সাথে শেয়ার করুন:</p>
             <div class="link-box">
-              <a href="${finalLink}" target="_blank">${displayLink}</a>
+              <!-- লেখায় শুধু name.meghnin দেখাবে, কিন্তু ক্লিক করলে finalLink এ যাবে -->
+              <a href="${finalLink}" target="_blank">${name}.meghnin</a>
             </div>
           `;
           resultDiv.className = "success";
@@ -304,7 +305,7 @@
             const siteLink = `${baseUrl}#view?id=${key}`;
             
             tr.innerHTML = `
-              <td><a href="${siteLink}" target="_blank">${key}</a></td>
+              <td><a href="${siteLink}" target="_blank">${key}.meghnin</a></td>
               <td>${new Date(site.createdAt).toLocaleDateString()}</td>
               <td>${site.paid ? '✅ Paid' : '❌ Unpaid'}</td>
               <td>
