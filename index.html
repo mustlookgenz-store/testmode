@@ -689,475 +689,18 @@
         }
 
         /* ============================================================ */
-        /*   DASHBOARD                                                 */
+        /*   DASHBOARD CONTAINER (empty, for you to customize)         */
         /* ============================================================ */
         .dashboard {
-            min-height: 100vh; background: #fafbfc;
-            display: flex; flex-direction: column;
+            min-height: 100vh;
+            background: #fafbfc;
         }
-        .dash-header {
-            background: #ffffff; border-bottom: 1px solid #e2e8f0;
-            padding: 0 24px; height: 68px;
-            display: flex; align-items: center; justify-content: space-between;
-            position: sticky; top: 0; z-index: 100;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-        }
-        .dash-brand {
-            display: flex; align-items: center; gap: 10px;
-            font-weight: 700; font-size: 1.2rem; color: #0f172a;
-        }
-        .dash-brand img { height: 34px; width: auto; }
-        .dash-user { display: flex; align-items: center; gap: 14px; }
-        .dash-avatar {
-            width: 38px; height: 38px; border-radius: 50%;
-            background: linear-gradient(135deg, #0f766e, #14b8a6);
-            color: #fff; display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 0.95rem;
-        }
-        .dash-user-info { line-height: 1.2; }
-        .dash-user-name { font-weight: 600; font-size: 0.88rem; color: #0f172a; }
-        .dash-user-role { font-size: 0.72rem; color: #64748b; }
-        .dash-logout {
-            background: transparent; border: 1px solid #e2e8f0;
-            padding: 7px 14px; border-radius: 6px;
-            font-size: 0.8rem; font-weight: 600; color: #475569;
-            cursor: pointer; font-family: inherit;
-            transition: all 0.2s;
-        }
-        .dash-logout:hover { background: #f8fafc; border-color: #cbd5e1; }
-
-        .dash-body {
-            display: flex; flex: 1; max-width: 1400px;
-            margin: 0 auto; width: 100%;
-            padding: 24px; gap: 24px;
-        }
-        .dash-sidebar {
-            width: 240px; flex-shrink: 0;
-            background: #fff; border: 1px solid #e2e8f0;
-            border-radius: 14px; padding: 16px;
-            height: fit-content; position: sticky; top: 92px;
-        }
-        .dash-nav-item {
-            display: flex; align-items: center; gap: 12px;
-            padding: 12px 14px; border-radius: 10px;
-            font-size: 0.9rem; font-weight: 500; color: #475569;
-            cursor: pointer; transition: all 0.2s;
-            margin-bottom: 6px;
-            border: none; background: transparent; width: 100%;
-            font-family: inherit; text-align: left;
-        }
-        .dash-nav-item:hover { background: #f8fafc; color: #0f172a; }
-        .dash-nav-item.active {
-            background: #f0fdfa; color: #0f766e;
-            font-weight: 600;
-            box-shadow: inset 0 0 0 1px rgba(15,118,110,0.15);
-        }
-        .dash-nav-item svg { flex-shrink: 0; }
-        .dash-main { flex: 1; min-width: 0; }
-        .dash-page { display: none; animation: fadeIn 0.4s ease; }
-        .dash-page.active { display: block; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .dash-page-title {
-            font-size: 1.5rem; font-weight: 700;
-            color: #0f172a; margin-bottom: 4px;
-        }
-        .dash-page-sub {
-            font-size: 0.9rem; color: #64748b; margin-bottom: 24px;
-        }
-
-        .order-form-grid {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
-        }
-        .dash-card {
-            background: #fff; border: 1px solid #e2e8f0;
-            border-radius: 14px; padding: 24px;
-        }
-        .dash-card h3 {
-            font-size: 1.05rem; font-weight: 700;
-            color: #0f172a; margin-bottom: 4px;
-        }
-        .dash-card .card-sub {
-            font-size: 0.8rem; color: #64748b; margin-bottom: 20px;
-        }
-        .form-label {
-            display: block; font-size: 0.85rem; font-weight: 600;
-            color: #334155; margin-bottom: 6px;
-        }
-        .domain-input-group {
-            display: flex; align-items: stretch;
-            border: 1px solid #cbd5e1; border-radius: 8px;
-            overflow: hidden; background: #fff;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-        .domain-input-group:focus-within {
-            border-color: #0f766e;
-            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
-        }
-        .domain-input-group input {
-            flex: 1; padding: 12px 14px;
-            border: none; outline: none;
-            font-size: 0.9rem; font-family: inherit; color: #0f172a;
-        }
-        .domain-suffix {
-            padding: 12px 14px;
-            background: #f1f5f9; color: #64748b;
-            font-size: 0.9rem; font-weight: 600;
-            border-left: 1px solid #e2e8f0;
-            display: flex; align-items: center;
-            user-select: none;
-        }
-        .tab-toggle {
-            display: flex; gap: 8px; margin-bottom: 16px;
-            background: #f1f5f9; padding: 4px; border-radius: 10px;
-        }
-        .tab-toggle button {
-            flex: 1; padding: 9px; border: none;
-            background: transparent; border-radius: 7px;
-            font-size: 0.85rem; font-weight: 600; color: #64748b;
-            cursor: pointer; font-family: inherit;
-            transition: all 0.2s;
-        }
-        .tab-toggle button.active {
-            background: #fff; color: #0f766e;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-        }
-        .code-textarea {
-            width: 100%; min-height: 200px;
-            padding: 14px; border: 1px solid #cbd5e1;
-            border-radius: 8px; font-size: 0.82rem;
-            font-family: 'Courier New', monospace;
-            color: #0f172a; resize: vertical;
-            transition: border-color 0.2s, box-shadow 0.2s;
-            background: #f8fafc;
-        }
-        .code-textarea:focus {
-            outline: none; border-color: #0f766e;
-            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
-            background: #fff;
-        }
-        .file-upload-area {
-            border: 2px dashed #cbd5e1;
-            border-radius: 10px; padding: 32px 20px;
-            text-align: center; cursor: pointer;
-            transition: all 0.2s; background: #f8fafc;
-        }
-        .file-upload-area:hover, .file-upload-area.dragover {
-            border-color: #0f766e; background: #f0fdfa;
-        }
-        .file-upload-area .upload-icon {
-            width: 48px; height: 48px; border-radius: 12px;
-            background: #fff; border: 1px solid #e2e8f0;
-            display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 12px; font-size: 1.4rem;
-        }
-        .file-upload-area p {
-            font-size: 0.9rem; color: #475569; font-weight: 500;
-        }
-        .file-upload-area small {
-            font-size: 0.75rem; color: #94a3b8;
-        }
-        .file-name-display {
-            margin-top: 12px; font-size: 0.85rem;
-            color: #0f766e; font-weight: 600;
-        }
-        .success-message {
-            background: #f0fdf4; border: 1px solid #bbf7d0;
-            color: #166534; padding: 12px 16px;
-            border-radius: 8px; font-size: 0.85rem;
-            margin-top: 12px;
-            display: none;
-            align-items: center; gap: 8px;
-        }
-        .success-message.show {
-            display: flex;
-            animation: successPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        @keyframes successPop {
-            0% { transform: scale(0.9); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        .preview-frame {
-            width: 100%; height: 100%;
-            min-height: 480px;
-            border: 1px solid #e2e8f0;
-            border-radius: 10px;
-            background: #fff;
-            overflow: hidden;
-        }
-        .preview-frame iframe {
-            width: 100%; height: 100%;
-            min-height: 480px;
-            border: none;
-        }
-        .preview-empty {
-            min-height: 480px; display: flex;
-            flex-direction: column; align-items: center; justify-content: center;
-            border: 1px solid #e2e8f0; border-radius: 10px;
-            background: #f8fafc; color: #94a3b8;
-            text-align: center; padding: 30px;
-        }
-        .preview-empty svg {
-            width: 56px; height: 56px; margin-bottom: 14px;
-            opacity: 0.4;
-        }
-        .preview-empty p {
-            font-size: 0.9rem; font-weight: 500;
-        }
-        .plan-select-grid {
-            display: grid; grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-        .plan-select-item {
-            border: 1.5px solid #e2e8f0; border-radius: 10px;
-            padding: 14px; cursor: pointer;
-            transition: all 0.2s; background: #fff;
-            position: relative;
-        }
-        .plan-select-item:hover { border-color: #94a3b8; }
-        .plan-select-item.selected {
-            border-color: #0f766e; background: #f0fdfa;
-            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.08);
-        }
-        .plan-select-item .p-name {
-            font-size: 0.85rem; font-weight: 700; color: #0f172a;
-        }
-        .plan-select-item .p-price {
-            font-size: 1.2rem; font-weight: 800; color: #0f766e;
-            margin-top: 2px;
-        }
-        .plan-select-item .p-dur {
-            font-size: 0.72rem; color: #64748b;
-        }
-        .plan-select-item .p-check {
-            position: absolute; top: 8px; right: 8px;
-            width: 18px; height: 18px; border-radius: 50%;
-            background: #0f766e; color: #fff;
-            display: none; align-items: center; justify-content: center;
-            font-size: 0.65rem;
-        }
-        .plan-select-item.selected .p-check { display: flex; }
-        .payment-info {
-            background: #fff7ed; border: 1px solid #fed7aa;
-            border-radius: 10px; padding: 16px;
-            margin-bottom: 16px;
-        }
-        .payment-info .pay-row {
-            display: flex; justify-content: space-between;
-            font-size: 0.85rem; margin-bottom: 8px;
-        }
-        .payment-info .pay-row:last-child { margin-bottom: 0; }
-        .payment-info .pay-label { color: #92400e; }
-        .payment-info .pay-value {
-            font-weight: 700; color: #78350f;
-            font-family: 'Courier New', monospace;
-        }
-        .form-input-full {
-            width: 100%; padding: 12px 14px;
-            border: 1px solid #cbd5e1; border-radius: 8px;
-            font-size: 0.9rem; font-family: inherit;
-            color: #0f172a;
-            transition: border-color 0.2s, box-shadow 0.2s;
-            background: #fff;
-        }
-        .form-input-full:focus {
-            outline: none; border-color: #0f766e;
-            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
-        }
-        .btn-submit-order {
-            width: 100%; padding: 14px;
-            background: #0f766e; color: #fff;
-            border: none; border-radius: 8px;
-            font-size: 1rem; font-weight: 700;
-            cursor: pointer; font-family: inherit;
-            transition: all 0.2s; margin-top: 4px;
-        }
-        .btn-submit-order:hover {
-            background: #115e59;
-            box-shadow: 0 6px 20px rgba(15, 118, 110, 0.3);
-        }
-        .btn-submit-order:disabled {
-            background: #94a3b8; cursor: not-allowed; box-shadow: none;
-        }
-        .websites-list {
-            display: flex; flex-direction: column; gap: 14px;
-        }
-        .website-item {
-            background: #fff; border: 1px solid #e2e8f0;
-            border-radius: 12px; padding: 20px;
-            display: flex; justify-content: space-between;
-            align-items: center; gap: 16px;
-            transition: all 0.2s;
-        }
-        .website-item:hover {
-            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
-            border-color: #cbd5e1;
-        }
-        .website-info { flex: 1; min-width: 0; }
-        .website-name {
-            font-size: 1rem; font-weight: 700;
-            color: #0f172a; margin-bottom: 4px;
-            word-break: break-all;
-        }
-        .website-meta {
-            font-size: 0.78rem; color: #64748b;
-            display: flex; gap: 16px; flex-wrap: wrap;
-        }
-        .website-meta span { display: flex; align-items: center; gap: 4px; }
-        .status-badge {
-            padding: 5px 12px; border-radius: 20px;
-            font-size: 0.72rem; font-weight: 700;
-            white-space: nowrap;
-        }
-        .status-badge.pending { background: #fef3c7; color: #92400e; }
-        .status-badge.live { background: #dcfce7; color: #166534; }
-        .empty-state {
-            text-align: center; padding: 60px 20px;
-            background: #fff; border: 1px dashed #cbd5e1;
-            border-radius: 14px; color: #94a3b8;
-        }
-        .empty-state svg {
-            width: 64px; height: 64px; margin-bottom: 16px;
-            opacity: 0.4;
-        }
-        .empty-state h3 {
-            font-size: 1.05rem; color: #475569;
-            margin-bottom: 6px; font-weight: 600;
-        }
-        .empty-state p { font-size: 0.85rem; }
-
-        .success-modal-overlay {
-            position: fixed; inset: 0;
-            background: rgba(15, 23, 42, 0.5);
-            z-index: 20000; display: none;
-            align-items: center; justify-content: center;
-            padding: 24px; opacity: 0;
-            transition: opacity 0.3s;
-        }
-        .success-modal-overlay.show {
-            display: flex; opacity: 1;
-        }
-        .success-modal {
-            background: #fff; border-radius: 20px;
-            max-width: 460px; width: 100%;
-            padding: 40px 32px 32px; text-align: center;
-            box-shadow: 0 30px 80px rgba(0,0,0,0.3);
-            transform: scale(0.9); opacity: 0;
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s;
-        }
-        .success-modal-overlay.show .success-modal {
-            transform: scale(1); opacity: 1;
-        }
-        .success-modal-icon {
-            width: 72px; height: 72px; border-radius: 50%;
-            background: #dcfce7;
-            display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 20px;
-            font-size: 2rem;
-            animation: successBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        @keyframes successBounce {
-            0% { transform: scale(0); }
-            60% { transform: scale(1.15); }
-            100% { transform: scale(1); }
-        }
-        .success-modal h2 {
-            font-size: 1.4rem; font-weight: 700;
-            color: #0f172a; margin-bottom: 10px;
-        }
-        .success-modal p {
-            font-size: 0.9rem; color: #64748b;
-            line-height: 1.6; margin-bottom: 24px;
-        }
-        .success-modal .btn-ok {
-            background: #0f766e; color: #fff;
-            border: none; padding: 12px 32px;
-            border-radius: 8px; font-size: 0.95rem;
-            font-weight: 600; cursor: pointer;
-            font-family: inherit;
-            transition: background 0.2s;
-        }
-        .success-modal .btn-ok:hover { background: #115e59; }
-
-        /* ===== Site link box in dashboard ===== */
-        .site-link-box {
-            margin-top: 8px;
-            background: #eff6ff;
-            border: 1px solid #bfdbfe;
-            border-radius: 8px;
-            padding: 8px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            font-size: 0.8rem;
-        }
-        .site-link-box a {
-            color: #1d4ed8;
-            font-weight: 600;
-            word-break: break-all;
-        }
-        .site-link-box button {
-            background: #10b981;
-            color: #fff;
-            border: none;
-            padding: 5px 10px;
-            border-radius: 5px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            cursor: pointer;
-            font-family: inherit;
-            flex-shrink: 0;
-        }
-        .site-link-box button:hover { background: #059669; }
-
-        /* ===== Admin Panel (in-dashboard) ===== */
-        .admin-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 16px;
-            background: #fff;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        .admin-table th, .admin-table td {
-            padding: 12px 14px;
-            text-align: left;
-            font-size: 0.85rem;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        .admin-table th {
-            background: #f8fafc;
-            font-weight: 700;
-            color: #0f172a;
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-        .admin-table tr:last-child td { border-bottom: none; }
-        .admin-table td a { color: #1d4ed8; font-weight: 600; }
-        .admin-table .admin-paid-btn {
-            background: #10b981;
-            color: #fff;
-            border: none;
-            padding: 5px 10px;
-            border-radius: 5px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            cursor: pointer;
-            font-family: inherit;
-        }
-        .admin-table .admin-paid-btn:hover { background: #059669; }
-        .admin-paid-badge { color: #16a34a; font-weight: 700; }
 
         /* ===== Responsive ===== */
         @media (max-width: 1100px) {
             .pricing-grid { grid-template-columns: repeat(2, 1fr); }
             .pricing-card.selected { transform: none; }
             .pricing-card.selected:hover { transform: translateY(-6px); }
-            .order-form-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 900px) {
             .hero-content { flex-direction: column; }
@@ -1166,13 +709,6 @@
             .features-grid { grid-template-columns: repeat(2, 1fr); }
             .why-grid { grid-template-columns: repeat(2, 1fr); }
             .footer-grid { grid-template-columns: 1fr 1fr; }
-            .dash-body { flex-direction: column; padding: 16px; }
-            .dash-sidebar {
-                width: 100%; position: static;
-                display: flex; overflow-x: auto; gap: 8px;
-                padding: 10px;
-            }
-            .dash-nav-item { white-space: nowrap; width: auto; margin-bottom: 0; }
         }
         @media (max-width: 600px) {
             .header-container { padding: 0 16px; }
@@ -1184,14 +720,542 @@
             .pricing-grid { grid-template-columns: 1fr; }
             .footer-grid { grid-template-columns: 1fr; }
             .auth-card { padding: 32px 20px 24px; }
-            .plan-select-grid { grid-template-columns: 1fr; }
-            .website-item { flex-direction: column; align-items: flex-start; }
             .how-heading { font-size: 1.35rem; }
             .how-step-title { font-size: 1.5rem; }
             .how-step-desc { font-size: 0.95rem; }
             .how-gotit-btn { padding: 14px 32px; }
             .how-content { padding: 60px 16px 30px; }
         }
+    </style>
+
+    <!-- Dashboard CSS (আপনার ড্যাশবোর্ডের স্টাইল ১০০% অক্ষত) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+    /* ========== DASHBOARD STYLES (100% original) ========== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    .dash-fullscreen .dashboard {
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+      background: linear-gradient(145deg, #f4f6fb 0%, #eaf0f8 100%);
+      color: #1e293b;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .dash-fullscreen #snowCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 1;
+      transition: opacity 2.5s ease;
+    }
+    .dash-fullscreen #snowCanvas.fade-out { opacity: 0; }
+
+    .dash-fullscreen .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(203, 213, 225, 0.5);
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      animation: slideDown 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dash-fullscreen .header-left { display: flex; align-items: center; gap: 14px; }
+
+    .dash-fullscreen .brand-name {
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #0b1e33 0%, #1f3a5f 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .dash-fullscreen .brand-name:hover {
+      transform: scale(1.02);
+      filter: drop-shadow(0 2px 8px rgba(15, 118, 110, 0.3));
+    }
+
+    .dash-fullscreen .header-right { display: flex; align-items: center; gap: 24px; }
+
+    .dash-fullscreen .avatar {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, #0b1e33 0%, #1f3a5f 100%);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 600; font-size: 20px; text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(11, 30, 51, 0.25);
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: floatAvatar 4s ease-in-out infinite;
+    }
+    @keyframes floatAvatar {
+      0%, 100% { transform: translateY(0); box-shadow: 0 4px 12px rgba(11, 30, 51, 0.25); }
+      50% { transform: translateY(-6px); box-shadow: 0 10px 20px rgba(11, 30, 51, 0.2); }
+    }
+    .dash-fullscreen .avatar:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 24px rgba(15, 118, 110, 0.4);
+    }
+
+    .dash-fullscreen .menu-icon {
+      display: flex; flex-direction: column; justify-content: space-between;
+      width: 30px; height: 22px;
+      cursor: pointer;
+      background: transparent; border: none; padding: 0;
+      transition: transform 0.3s;
+    }
+    .dash-fullscreen .menu-icon span {
+      display: block; height: 3px; width: 100%;
+      background-color: #1e293b; border-radius: 4px;
+      transition: all 0.3s;
+    }
+    .dash-fullscreen .menu-icon:hover span { background-color: #0f766e; }
+    .dash-fullscreen .menu-icon:hover { transform: scale(1.1); }
+
+    .dash-fullscreen .dashboard-main {
+      display: flex; flex: 1;
+      overflow: visible; position: relative;
+    }
+
+    .dash-fullscreen .sidebar {
+      position: fixed;
+      top: 85px; left: 0;
+      width: 300px; height: calc(100vh - 85px);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-right: 1px solid rgba(203, 213, 225, 0.6);
+      padding: 30px 18px;
+      display: flex; flex-direction: column; gap: 10px;
+      transform: translateX(-110%);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 300;
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.05);
+      overflow-y: auto;
+    }
+    .dash-fullscreen .sidebar.open { transform: translateX(0); }
+
+    .dash-fullscreen .sidebar-item {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      font-size: 16px; font-weight: 500; color: #2c3e50;
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      text-decoration: none;
+      border: none; background: transparent;
+      width: 100%; text-align: left;
+      font-family: 'Hind Siliguri', 'Inter', sans-serif;
+      position: relative; overflow: hidden;
+    }
+    .dash-fullscreen .sidebar-item::before {
+      content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 4px;
+      background: #0f766e; border-radius: 0 4px 4px 0;
+      transform: scaleY(0); transition: transform 0.25s;
+    }
+    .dash-fullscreen .sidebar-item:hover::before { transform: scaleY(1); }
+    .dash-fullscreen .sidebar-item i {
+      font-size: 18px; width: 22px; color: #4a5c6e;
+      transition: color 0.25s, transform 0.25s;
+    }
+    .dash-fullscreen .sidebar-item:hover {
+      background: linear-gradient(90deg, rgba(15, 118, 110, 0.08) 0%, transparent 100%);
+      color: #0b1e33; transform: translateX(6px);
+    }
+    .dash-fullscreen .sidebar-item:hover i { color: #0f766e; transform: scale(1.15); }
+    .dash-fullscreen .sidebar-item.active {
+      background: linear-gradient(90deg, rgba(15, 118, 110, 0.12) 0%, transparent 100%);
+      color: #0b1e33; font-weight: 600;
+    }
+    .dash-fullscreen .sidebar-item.active::before { transform: scaleY(1); }
+    .dash-fullscreen .sidebar-item.active i { color: #0f766e; }
+    .dash-fullscreen .sidebar-item.buy-plan {
+      margin-top: 12px; border-top: 1px solid #e9eef2; padding-top: 26px;
+      color: #0f766e;
+    }
+    .dash-fullscreen .sidebar-item.buy-plan i { color: #0f766e; }
+
+    .dash-fullscreen .main-content {
+      flex: 1; width: 100%;
+      padding: 20px 60px 60px;
+      display: flex; flex-direction: column;
+      overflow-y: auto; position: relative;
+      animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .dash-fullscreen .main-content::before {
+      content: ''; position: absolute; top: 8%; right: 5%;
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(15, 118, 110, 0.08) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+      animation: floatOrb 14s ease-in-out infinite;
+      z-index: 0;
+    }
+    .dash-fullscreen .main-content::after {
+      content: ''; position: absolute; bottom: 10%; left: 3%;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.07) 0%, transparent 70%);
+      border-radius: 50%; pointer-events: none;
+      animation: floatOrb 18s ease-in-out infinite reverse;
+      z-index: 0;
+    }
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.1); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    .dash-fullscreen .view-container {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      transition: padding-top 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dash-fullscreen .view {
+      display: none;
+      animation: viewEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .dash-fullscreen .view.active { display: block; }
+
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .dash-fullscreen .welcome-section {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: flex-start;
+      text-align: center;
+      padding-top: 10px;
+      margin-bottom: 24px;
+      transition: opacity 0.9s ease, max-height 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  margin 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  padding 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.9s ease;
+      max-height: 200px;
+      overflow: hidden;
+    }
+
+    .dash-fullscreen .welcome-section.collapse {
+      max-height: 0;
+      margin-bottom: 0;
+      padding-top: 0;
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+
+    .dash-fullscreen .welcome-headline {
+      font-family: 'Inter', sans-serif;
+      font-size: 44px; font-weight: 800;
+      letter-spacing: -1.5px; color: #0b1e33;
+      line-height: 1.2; margin-bottom: 8px;
+      display: flex; flex-wrap: wrap;
+      justify-content: center; align-items: baseline; gap: 8px;
+      animation: scaleIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .dash-fullscreen .static-text {
+      font-size: 44px; font-weight: 800;
+      letter-spacing: -1.5px; color: #0b1e33;
+    }
+
+    .dash-fullscreen .typed-text {
+      font-size: 44px; font-weight: 800;
+      letter-spacing: -1.5px; color: #0f766e;
+      min-width: 180px; text-align: left;
+      display: inline-block; white-space: nowrap;
+      border-right: 4px solid #0f766e; padding-right: 6px;
+      animation: blinkCursor 0.75s step-end infinite, glowPulse 3s ease-in-out infinite;
+    }
+    @keyframes blinkCursor {
+      0%, 100% { border-color: #0f766e; }
+      50% { border-color: transparent; }
+    }
+    @keyframes glowPulse {
+      0%, 100% { text-shadow: 0 0 20px rgba(15, 118, 110, 0.15); }
+      50% { text-shadow: 0 0 36px rgba(15, 118, 110, 0.35); }
+    }
+
+    .dash-fullscreen .welcome-headline .char {
+      display: inline-block;
+      transition: opacity 4s ease, transform 4s ease, filter 4s ease;
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+    .dash-fullscreen .welcome-headline .char.dissolve {
+      opacity: 0;
+      transform: translateY(-28px) scale(0.85);
+      filter: blur(6px);
+    }
+
+    .dash-fullscreen .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin: 0 0 32px;
+      animation: fadeInUp 0.9s 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dash-fullscreen .stat-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 22px; padding: 24px;
+      border: 1px solid rgba(203, 213, 225, 0.55);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; flex-direction: column; gap: 14px;
+      position: relative; overflow: hidden;
+    }
+    .dash-fullscreen .stat-card::after {
+      content: ''; position: absolute; top: -40%; right: -30%;
+      width: 120px; height: 120px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(15, 118, 110, 0.12) 0%, transparent 70%);
+      transition: transform 0.5s;
+    }
+    .dash-fullscreen .stat-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 36px rgba(11, 30, 51, 0.1);
+      border-color: rgba(15, 118, 110, 0.35);
+    }
+    .dash-fullscreen .stat-card:hover::after { transform: scale(1.6); }
+
+    .dash-fullscreen .stat-top { display: flex; justify-content: space-between; align-items: center; }
+
+    .dash-fullscreen .stat-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; color: white;
+    }
+    .dash-fullscreen .stat-icon.teal { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+    .dash-fullscreen .stat-icon.orange { background: linear-gradient(135deg, #ea580c, #f97316); }
+    .dash-fullscreen .stat-icon.blue { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
+    .dash-fullscreen .stat-icon.purple { background: linear-gradient(135deg, #6d28d9, #8b5cf6); }
+
+    .dash-fullscreen .stat-change {
+      font-size: 13px; font-weight: 600;
+      padding: 4px 10px; border-radius: 30px;
+      background: rgba(15, 118, 110, 0.1); color: #0f766e;
+    }
+    .dash-fullscreen .stat-change.down { background: rgba(220, 38, 38, 0.08); color: #dc2626; }
+
+    .dash-fullscreen .stat-value {
+      font-family: 'Inter', sans-serif;
+      font-size: 34px; font-weight: 800;
+      color: #0b1e33; letter-spacing: -1px; line-height: 1;
+    }
+    .dash-fullscreen .stat-label { font-size: 14.5px; color: #64748b; font-weight: 500; }
+
+    .dash-fullscreen .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 8px;
+      animation: fadeInUp 1s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .dash-fullscreen .quick-action {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(203, 213, 225, 0.55);
+      border-radius: 22px; padding: 22px 18px;
+      display: flex; flex-direction: column;
+      align-items: flex-start; gap: 14px;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.03);
+      position: relative; overflow: hidden;
+      text-align: left;
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+    .dash-fullscreen .quick-action::before {
+      content: ''; position: absolute; bottom: -50%; right: -30%;
+      width: 120px; height: 120px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(15, 118, 110, 0.1) 0%, transparent 70%);
+      transition: transform 0.5s;
+    }
+    .dash-fullscreen .quick-action:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 34px rgba(11, 30, 51, 0.1);
+      border-color: rgba(15, 118, 110, 0.3);
+    }
+    .dash-fullscreen .quick-action:hover::before { transform: scale(1.8); }
+    .dash-fullscreen .quick-action .qa-icon {
+      width: 46px; height: 46px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 19px; color: white;
+      transition: transform 0.3s;
+    }
+    .dash-fullscreen .quick-action:hover .qa-icon { transform: scale(1.12) rotate(-6deg); }
+    .dash-fullscreen .quick-action .qa-title { font-size: 16px; font-weight: 700; color: #0b1e33; }
+    .dash-fullscreen .quick-action .qa-desc { font-size: 13.5px; color: #64748b; line-height: 1.5; }
+
+    .dash-fullscreen .qa-icon.teal { background: linear-gradient(135deg, #0f766e, #14b8a6); }
+    .dash-fullscreen .qa-icon.orange { background: linear-gradient(135deg, #ea580c, #f97316); }
+    .dash-fullscreen .qa-icon.blue { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
+    .dash-fullscreen .qa-icon.purple { background: linear-gradient(135deg, #6d28d9, #8b5cf6); }
+
+    .dash-fullscreen .tab-panel {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 24px;
+      border: 1px solid rgba(203, 213, 225, 0.55);
+      box-shadow: 0 8px 28px rgba(11, 30, 51, 0.06);
+      padding: 36px 40px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .dash-fullscreen .tab-panel-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(203, 213, 225, 0.6);
+    }
+
+    .dash-fullscreen .tab-panel-icon {
+      width: 64px; height: 64px;
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; color: white;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
+    }
+
+    .dash-fullscreen .tab-panel-title {
+      font-size: 26px; font-weight: 700; color: #0b1e33;
+      letter-spacing: -0.5px;
+    }
+
+    .dash-fullscreen .tab-panel-sub {
+      font-size: 15px; color: #64748b; margin-top: 4px;
+    }
+
+    .dash-fullscreen .tab-panel-body {
+      font-size: 16px; color: #334155; line-height: 1.85;
+    }
+
+    .dash-fullscreen .tab-panel-body strong { color: #0f766e; }
+
+    .dash-fullscreen .tab-empty {
+      margin-top: 8px;
+      padding: 28px;
+      border-radius: 18px;
+      background: rgba(241, 245, 249, 0.7);
+      border: 1px dashed rgba(148, 163, 184, 0.5);
+      text-align: center;
+      color: #64748b;
+      font-size: 15.5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .dash-fullscreen .tab-empty i {
+      font-size: 38px;
+      color: #94a3b8;
+    }
+
+    .dash-fullscreen .tab-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 30px;
+      border-radius: 40px;
+      border: none;
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: white;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 15.5px; font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.3);
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      align-self: flex-start;
+      margin-top: 6px;
+    }
+    .dash-fullscreen .tab-cta:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 28px rgba(15, 118, 110, 0.45);
+    }
+
+    @media (max-width: 1200px) {
+      .dash-fullscreen .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 1024px) {
+      .dash-fullscreen .welcome-headline, .dash-fullscreen .static-text, .dash-fullscreen .typed-text { font-size: 38px; }
+      .dash-fullscreen .typed-text { min-width: 150px; }
+      .dash-fullscreen .main-content { padding: 20px 30px 50px; }
+      .dash-fullscreen .tab-panel { padding: 28px; }
+    }
+    @media (max-width: 768px) {
+      .dash-fullscreen .dashboard-header { padding: 14px 20px; }
+      .dash-fullscreen .sidebar { width: 280px; top: 75px; height: calc(100vh - 75px); }
+      .dash-fullscreen .main-content { padding: 16px 20px 40px; }
+      .dash-fullscreen .welcome-headline, .dash-fullscreen .static-text, .dash-fullscreen .typed-text { font-size: 28px; letter-spacing: -0.5px; }
+      .dash-fullscreen .typed-text { min-width: 110px; border-right-width: 3px; }
+      .dash-fullscreen .brand-name { font-size: 22px; }
+      .dash-fullscreen .avatar { width: 40px; height: 40px; font-size: 17px; }
+      .dash-fullscreen .menu-icon { width: 26px; height: 20px; }
+      .dash-fullscreen .stats-row { grid-template-columns: 1fr; gap: 16px; }
+      .dash-fullscreen .quick-actions { grid-template-columns: 1fr; }
+      .dash-fullscreen .tab-panel { padding: 22px; }
+      .dash-fullscreen .tab-panel-title { font-size: 21px; }
+      .dash-fullscreen .tab-panel-icon { width: 52px; height: 52px; font-size: 22px; }
+    }
+
+    .dash-fullscreen .sidebar-overlay {
+      position: fixed;
+      top: 75px; left: 0;
+      width: 100%; height: calc(100vh - 75px);
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 250;
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+    .dash-fullscreen .sidebar-overlay.active { opacity: 1; visibility: visible; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .dash-fullscreen .spin { animation: spin 0.7s linear infinite; display: inline-block; }
     </style>
 </head>
 <body>
@@ -1575,174 +1639,268 @@
     </div>
 
     <!-- ============================================================ -->
-    <!--   DASHBOARD                                                  -->
+    <!--   DASHBOARD — YOUR FULL DASHBOARD (100% intact)             -->
     <!-- ============================================================ -->
     <div class="dash-fullscreen" id="dashboardFullscreen">
-        <div class="dashboard">
-            <div class="dash-header">
-                <div class="dash-brand">
-                    <img src="https://res.cloudinary.com/s12kj0jt/image/upload/f_auto,q_auto/Untitled_Design" alt="MeghNin">
-                    <span>MeghNin</span>
+        <div class="dashboard" id="dashboardRoot">
+            <!-- ========== YOUR DASHBOARD START ========== -->
+            <canvas id="snowCanvas"></canvas>
+
+            <div class="dashboard">
+              <!-- ========== HEADER ========== -->
+              <header class="dashboard-header">
+                <div class="header-left">
+                  <button class="menu-icon" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <span></span><span></span><span></span>
+                  </button>
+                  <span class="brand-name" id="brandName">MeghNin</span>
                 </div>
-                <div class="dash-user">
-                    <div class="dash-avatar" id="dashAvatar">U</div>
-                    <div class="dash-user-info">
-                        <div class="dash-user-name" id="dashUserName">User</div>
-                        <div class="dash-user-role">গ্রাহক</div>
+                <div class="header-right">
+                  <div class="avatar" id="userAvatar">র</div>
+                </div>
+              </header>
+
+              <!-- ========== BODY ========== -->
+              <div class="dashboard-main">
+                <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+                <!-- SIDEBAR -->
+                <aside class="sidebar" id="sidebar">
+                  <button class="sidebar-item" data-view="publish">
+                    <i class="fas fa-globe"></i>
+                    <span>ওয়েবসাইট পাবলিশ করুন</span>
+                  </button>
+                  <button class="sidebar-item" data-view="my">
+                    <i class="fas fa-layer-group"></i>
+                    <span>আমার ওয়েবসাইট</span>
+                  </button>
+                  <button class="sidebar-item" data-view="update">
+                    <i class="fas fa-sync-alt"></i>
+                    <span>ওয়েবসাইট আপডেট করুন</span>
+                  </button>
+                  <button class="sidebar-item" data-view="delete">
+                    <i class="fas fa-trash-alt"></i>
+                    <span>ওয়েবসাইট ডিলিট করুন</span>
+                  </button>
+                  <button class="sidebar-item buy-plan" data-view="plan">
+                    <i class="fas fa-crown"></i>
+                    <span>আরও প্ল্যান কিনুন</span>
+                  </button>
+                </aside>
+
+                <!-- MAIN CONTENT -->
+                <main class="main-content">
+                  <div class="view-container" id="viewContainer">
+                    <!-- Dashboard (default view) -->
+                    <div class="view active" id="view-dashboard">
+                      <!-- Welcome -->
+                      <div class="welcome-section" id="welcomeSection">
+                        <div class="welcome-headline" id="welcomeHeadline">
+                          <span class="static-text" id="staticText">Welcome to the</span>
+                          <span class="typed-text" id="typedText">Jungle</span>
+                        </div>
+                      </div>
+
+                      <!-- Stats row -->
+                      <div class="stats-row" id="statsRow">
+                        <div class="stat-card">
+                          <div class="stat-top">
+                            <div class="stat-icon teal"><i class="fas fa-globe"></i></div>
+                            <span class="stat-change">+0%</span>
+                          </div>
+                          <div class="stat-value">00</div>
+                          <div class="stat-label">পাবলিশ করা ওয়েবসাইট</div>
+                        </div>
+                        <div class="stat-card">
+                          <div class="stat-top">
+                            <div class="stat-icon blue"><i class="fas fa-layer-group"></i></div>
+                            <span class="stat-change">+0%</span>
+                          </div>
+                          <div class="stat-value">00</div>
+                          <div class="stat-label">আপডেট পেন্ডিং</div>
+                        </div>
+                        <div class="stat-card">
+                          <div class="stat-top">
+                            <div class="stat-icon purple"><i class="fas fa-crown"></i></div>
+                            <span class="stat-change down">0%</span>
+                          </div>
+                          <div class="stat-value">00</div>
+                          <div class="stat-label">বর্তমান প্ল্যান</div>
+                        </div>
+                      </div>
+
+                      <!-- Quick actions (only 2) -->
+                      <div class="quick-actions" id="quickActions">
+                        <button class="quick-action" data-view="publish-now">
+                          <div class="qa-icon orange"><i class="fas fa-rocket"></i></div>
+                          <div class="qa-title">পাবলিশ করুন</div>
+                          <div class="qa-desc">আপনার সাইট লাইভ করুন এক ক্লিকে</div>
+                        </button>
+                        <button class="quick-action" data-view="upgrade">
+                          <div class="qa-icon purple"><i class="fas fa-crown"></i></div>
+                          <div class="qa-title">প্ল্যান আপগ্রেড</div>
+                          <div class="qa-desc">আরও ফিচার পেতে প্ল্যান আপগ্রেড করুন</div>
+                        </button>
+                      </div>
                     </div>
-                    <button class="dash-logout" id="dashLogout">লগআউট</button>
-                </div>
+
+                    <!-- ================= TAB VIEWS ================= -->
+
+                    <!-- পাবলিশ -->
+                    <div class="view" id="view-publish">
+                      <div class="tab-panel">
+                        <div class="tab-panel-header">
+                          <div class="tab-panel-icon" style="background: linear-gradient(135deg, #0f766e, #14b8a6);">
+                            <i class="fas fa-globe"></i>
+                          </div>
+                          <div>
+                            <div class="tab-panel-title">ওয়েবসাইট পাবলিশ করুন</div>
+                            <div class="tab-panel-sub">আপনার ওয়েবসাইট লাইভ করুন</div>
+                          </div>
+                        </div>
+                        <div class="tab-panel-body">
+                          এখানে আপনি আপনার তৈরি করা ওয়েবসাইটগুলো <strong>এক ক্লিকে পাবলিশ</strong> করতে পারবেন। পাবলিশ করলে সাইটটি ইন্টারনেটে সবাই দেখতে পাবে। বর্তমানে আপনার <strong>০টি</strong> ওয়েবসাইট পাবলিশ করা আছে।
+                        </div>
+                        <div class="tab-empty">
+                          <i class="fas fa-cloud-upload-alt"></i>
+                          <span>এখনো কোনো ওয়েবসাইট পাবলিশ করা হয়নি। প্রথমে একটি ওয়েবসাইট তৈরি করুন।</span>
+                        </div>
+                        <button class="tab-cta"><i class="fas fa-plus"></i> নতুন ওয়েবসাইট তৈরি করুন</button>
+                      </div>
+                    </div>
+
+                    <!-- আমার ওয়েবসাইট -->
+                    <div class="view" id="view-my">
+                      <div class="tab-panel">
+                        <div class="tab-panel-header">
+                          <div class="tab-panel-icon" style="background: linear-gradient(135deg, #1d4ed8, #3b82f6);">
+                            <i class="fas fa-layer-group"></i>
+                          </div>
+                          <div>
+                            <div class="tab-panel-title">আমার ওয়েবসাইট</div>
+                            <div class="tab-panel-sub">আপনার সব ওয়েবসাইটের তালিকা</div>
+                          </div>
+                        </div>
+                        <div class="tab-panel-body">
+                          এই অংশে আপনার তৈরি করা <strong>সব ওয়েবসাইটের তালিকা</strong> দেখতে পাবেন। প্রতিটি ওয়েবসাইটের নাম, স্ট্যাটাস এবং সর্বশেষ আপডেটের সময় এখানে দেখা যাবে।
+                        </div>
+                        <div class="tab-empty">
+                          <i class="fas fa-folder-open"></i>
+                          <span>এখনো কোনো ওয়েবসাইট তৈরি করা হয়নি।</span>
+                        </div>
+                        <button class="tab-cta"><i class="fas fa-plus"></i> নতুন ওয়েবসাইট তৈরি করুন</button>
+                      </div>
+                    </div>
+
+                    <!-- আপডেট -->
+                    <div class="view" id="view-update">
+                      <div class="tab-panel">
+                        <div class="tab-panel-header">
+                          <div class="tab-panel-icon" style="background: linear-gradient(135deg, #ea580c, #f97316);">
+                            <i class="fas fa-sync-alt"></i>
+                          </div>
+                          <div>
+                            <div class="tab-panel-title">ওয়েবসাইট আপডেট করুন</div>
+                            <div class="tab-panel-sub">বিদ্যমান ওয়েবসাইটে পরিবর্তন করুন</div>
+                          </div>
+                        </div>
+                        <div class="tab-panel-body">
+                          আপনার পাবলিশ করা ওয়েবসাইটে <strong>নতুন কনটেন্ট যোগ করুন</strong> বা পুরনো কনটেন্ট পরিবর্তন করুন। আপডেট করার পর সাইটটি সাথে সাথে আপডেট হয়ে যাবে। বর্তমানে <strong>০টি</strong> আপডেট পেন্ডিং আছে।
+                        </div>
+                        <div class="tab-empty">
+                          <i class="fas fa-pen-to-square"></i>
+                          <span>আপডেট করার জন্য কোনো ওয়েবসাইট নেই।</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- ডিলিট -->
+                    <div class="view" id="view-delete">
+                      <div class="tab-panel">
+                        <div class="tab-panel-header">
+                          <div class="tab-panel-icon" style="background: linear-gradient(135deg, #dc2626, #ef4444);">
+                            <i class="fas fa-trash-alt"></i>
+                          </div>
+                          <div>
+                            <div class="tab-panel-title">ওয়েবসাইট ডিলিট করুন</div>
+                            <div class="tab-panel-sub">অপ্রয়োজনীয় ওয়েবসাইট মুছে ফেলুন</div>
+                          </div>
+                        </div>
+                        <div class="tab-panel-body">
+                          আপনি চাইলে আপনার কোনো ওয়েবসাইট <strong>স্থায়ীভাবে ডিলিট</strong> করতে পারবেন। ডিলিট করার আগে অবশ্যই নিশ্চিত হয়ে নিন, কারণ এটি আর ফিরিয়ে আনা যাবে না।
+                        </div>
+                        <div class="tab-empty">
+                          <i class="fas fa-box-open"></i>
+                          <span>ডিলিট করার মতো কোনো ওয়েবসাইট নেই।</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- প্ল্যান -->
+                    <div class="view" id="view-plan">
+                      <div class="tab-panel">
+                        <div class="tab-panel-header">
+                          <div class="tab-panel-icon" style="background: linear-gradient(135deg, #6d28d9, #8b5cf6);">
+                            <i class="fas fa-crown"></i>
+                          </div>
+                          <div>
+                            <div class="tab-panel-title">আরও প্ল্যান কিনুন</div>
+                            <div class="tab-panel-sub">আপনার প্ল্যান আপগ্রেড করুন</div>
+                          </div>
+                        </div>
+                        <div class="tab-panel-body">
+                          আপনার বর্তমান প্ল্যান <strong>ফ্রি</strong>। আরও ফিচার পেতে আপনি <strong>প্রো</strong> বা <strong>বিজনেস</strong> প্ল্যানে আপগ্রেড করতে পারেন। প্রো প্ল্যানে পাবেন — আনলিমিটেড ওয়েবসাইট, কাস্টম ডোমেইন, অ্যাডভান্সড অ্যানালিটিক্স এবং প্রায়োরিটি সাপোর্ট।
+                        </div>
+                        <button class="tab-cta"><i class="fas fa-crown"></i> প্ল্যান আপগ্রেড করুন</button>
+                      </div>
+                    </div>
+
+                    <!-- পাবলিশ করুন (quick action) -->
+                    <div class="view" id="view-publish-now">
+                      <div class="tab-panel">
+                        <div class="tab-panel-header">
+                          <div class="tab-panel-icon" style="background: linear-gradient(135deg, #ea580c, #f97316);">
+                            <i class="fas fa-rocket"></i>
+                          </div>
+                          <div>
+                            <div class="tab-panel-title">এখনই পাবলিশ করুন</div>
+                            <div class="tab-panel-sub">আপনার সাইট লাইভ করুন</div>
+                          </div>
+                        </div>
+                        <div class="tab-panel-body">
+                          আপনার তৈরি করা ওয়েবসাইট <strong>সাথে সাথে লাইভ</strong> করুন। পাবলিশ করার পর আপনি একটি শেয়ারযোগ্য লিংক পাবেন যা আপনি বন্ধুদের সাথে শেয়ার করতে পারবেন।
+                        </div>
+                        <div class="tab-empty">
+                          <i class="fas fa-rocket"></i>
+                          <span>পাবলিশ করার জন্য কোনো ওয়েবসাইট নেই। প্রথমে একটি ওয়েবসাইট তৈরি করুন।</span>
+                        </div>
+                        <button class="tab-cta"><i class="fas fa-plus"></i> নতুন ওয়েবসাইট তৈরি করুন</button>
+                      </div>
+                    </div>
+
+                    <!-- প্ল্যান আপগ্রেড (quick action) -->
+                    <div class="view" id="view-upgrade">
+                      <div class="tab-panel">
+                        <div class="tab-panel-header">
+                          <div class="tab-panel-icon" style="background: linear-gradient(135deg, #6d28d9, #8b5cf6);">
+                            <i class="fas fa-crown"></i>
+                          </div>
+                          <div>
+                            <div class="tab-panel-title">প্ল্যান আপগ্রেড</div>
+                            <div class="tab-panel-sub">আরও ফিচার আনলক করুন</div>
+                          </div>
+                        </div>
+                        <div class="tab-panel-body">
+                          প্রো প্ল্যানে আপগ্রেড করলে পাবেন <strong>আনলিমিটেড ওয়েবসাইট, কাস্টম ডোমেইন, অ্যাডভান্সড অ্যানালিটিক্স, প্রায়োরিটি সাপোর্ট</strong> এবং আরও অনেক কিছু। আজই আপগ্রেড করুন এবং আরও বেশি সুবিধা নিন।
+                        </div>
+                        <button class="tab-cta"><i class="fas fa-arrow-up"></i> এখনই আপগ্রেড করুন</button>
+                      </div>
+                    </div>
+                  </div>
+                </main>
+              </div>
             </div>
-
-            <div class="dash-body">
-                <div class="dash-sidebar">
-                    <button class="dash-nav-item active" data-dash-page="order">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-                        নতুন অর্ডার
-                    </button>
-                    <button class="dash-nav-item" data-dash-page="websites">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                        আমার ওয়েবসাইট
-                    </button>
-                </div>
-
-                <div class="dash-main">
-                    <div class="dash-page active" id="dashPageOrder">
-                        <h2 class="dash-page-title">নতুন ওয়েবসাইট অর্ডার</h2>
-                        <p class="dash-page-sub">আপনার ওয়েবসাইটের তথ্য দিন এবং পেমেন্ট সম্পন্ন করুন</p>
-
-                        <div class="order-form-grid">
-                            <div class="dash-card">
-                                <h3>১. ওয়েবসাইটের তথ্য</h3>
-                                <p class="card-sub">ওয়েবসাইটের নাম ও কোড দিন</p>
-
-                                <div class="form-group" style="margin-bottom:16px;">
-                                    <label class="form-label">ওয়েবসাইটের নাম <span style="color:#ef4444;">*</span></label>
-                                    <div class="domain-input-group">
-                                        <input type="text" id="siteName" placeholder="যেমন: mywebsite" autocomplete="off">
-                                        <div class="domain-suffix">.meghnin</div>
-                                    </div>
-                                </div>
-
-                                <label class="form-label" style="margin-bottom:10px;">কোড দিন <span style="color:#ef4444;">*</span></label>
-                                <div class="tab-toggle">
-                                    <button type="button" class="active" data-tab="code">সরাসরি কোড পেস্ট</button>
-                                    <button type="button" data-tab="file">HTML ফাইল আপলোড</button>
-                                </div>
-
-                                <div id="tabCode">
-                                    <textarea id="codeInput" class="code-textarea" placeholder="<!DOCTYPE html>
-<html>
-<head><title>My Site</title></head>
-<body>
-  <h1>Hello MeghNin!</h1>
-</body>
-</html>"></textarea>
-                                </div>
-
-                                <div id="tabFile" style="display:none;">
-                                    <div class="file-upload-area" id="fileUploadArea">
-                                        <div class="upload-icon">📄</div>
-                                        <p>এখানে ক্লিক করুন বা ফাইল ড্র্যাগ করুন</p>
-                                        <small>শুধুমাত্র .html ফাইল (সর্বোচ্চ 5MB)</small>
-                                        <input type="file" id="fileInput" accept=".html,.htm" style="display:none;">
-                                        <div class="file-name-display" id="fileNameDisplay"></div>
-                                    </div>
-                                    <div class="success-message" id="uploadSuccess">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                                        আপলোড সাকসেসফুল!
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="dash-card">
-                                <h3>২. লাইভ প্রিভিউ</h3>
-                                <p class="card-sub">আপনার কোড কেমন দেখাবে তা এখানে দেখুন</p>
-                                <div id="previewContainer">
-                                    <div class="preview-empty" id="previewEmpty">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                                        <p>কোড দিলে এখানে লাইভ প্রিভিউ দেখা যাবে</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="order-form-grid" style="margin-top:24px;">
-                            <div class="dash-card">
-                                <h3>৩. প্ল্যান বেছে নিন</h3>
-                                <p class="card-sub">আপনার বাজেট অনুযায়ী প্ল্যান সিলেক্ট করুন</p>
-                                <div class="plan-select-grid" id="planSelectGrid">
-                                    <div class="plan-select-item" data-plan="starter" data-price="21" data-name="স্টার্টার">
-                                        <div class="p-check">✓</div>
-                                        <div class="p-name">স্টার্টার</div>
-                                        <div class="p-price">৳২১</div>
-                                        <div class="p-dur">২ দিনের জন্য</div>
-                                    </div>
-                                    <div class="plan-select-item" data-plan="basic" data-price="49" data-name="বেসিক">
-                                        <div class="p-check">✓</div>
-                                        <div class="p-name">বেসিক</div>
-                                        <div class="p-price">৳৪৯</div>
-                                        <div class="p-dur">১৫ দিনের জন্য</div>
-                                    </div>
-                                    <div class="plan-select-item selected" data-plan="standard" data-price="199" data-name="স্ট্যান্ডার্ড">
-                                        <div class="p-check">✓</div>
-                                        <div class="p-name">স্ট্যান্ডার্ড</div>
-                                        <div class="p-price">৳১৯৯</div>
-                                        <div class="p-dur">১ মাসের জন্য</div>
-                                    </div>
-                                    <div class="plan-select-item" data-plan="premium" data-price="349" data-name="প্রিমিয়াম">
-                                        <div class="p-check">✓</div>
-                                        <div class="p-name">প্রিমিয়াম</div>
-                                        <div class="p-price">৳৩৪৯</div>
-                                        <div class="p-dur">৩ মাসের জন্য</div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="dash-card">
-                                <h3>৪. বিকাশ পেমেন্ট</h3>
-                                <p class="card-sub">নিচের নাম্বারে টাকা পাঠিয়ে ট্রানজেকশন আইডি দিন</p>
-
-                                <div class="payment-info">
-                                    <div class="pay-row">
-                                        <span class="pay-label">বিকাশ নাম্বার</span>
-                                        <span class="pay-value">01886803000</span>
-                                    </div>
-                                    <div class="pay-row">
-                                        <span class="pay-label">পেমেন্ট পরিমাণ</span>
-                                        <span class="pay-value" id="payAmount">৳১৯৯</span>
-                                    </div>
-                                </div>
-
-                                <div class="form-group" style="margin-bottom:12px;">
-                                    <label class="form-label">আপনার বিকাশ নাম্বার <span style="color:#ef4444;">*</span></label>
-                                    <input type="tel" id="senderNumber" class="form-input-full" placeholder="01XXXXXXXXX" maxlength="11">
-                                </div>
-
-                                <div class="form-group" style="margin-bottom:16px;">
-                                    <label class="form-label">ট্রানজেকশন আইডি <span style="color:#ef4444;">*</span></label>
-                                    <input type="text" id="trxId" class="form-input-full" placeholder="যেমন: 9H7A2K5L1M" style="text-transform:uppercase;">
-                                </div>
-
-                                <button class="btn-submit-order" id="submitOrderBtn">অর্ডার সাবমিট করুন</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="dash-page" id="dashPageWebsites">
-                        <h2 class="dash-page-title">আমার ওয়েবসাইট</h2>
-                        <p class="dash-page-sub">আপনার সাবমিট করা সব ওয়েবসাইটের তালিকা</p>
-
-                        <div class="websites-list" id="websitesList">
-                            <div class="empty-state" id="websitesEmpty">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                                <h3>এখনো কোনো ওয়েবসাইট নেই</h3>
-                                <p>"নতুন অর্ডার" থেকে আপনার প্রথম ওয়েবসাইট সাবমিট করুন</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <!-- ========== YOUR DASHBOARD END ========== -->
         </div>
     </div>
 
@@ -1838,107 +1996,11 @@
         </div>
     </div>
 
-    <!-- ===== Success Modal ===== -->
-    <div class="success-modal-overlay" id="successModal">
-        <div class="success-modal">
-            <div class="success-modal-icon">✓</div>
-            <h2>অর্ডার সফল হয়েছে!</h2>
-            <p>আমরা আপনার অর্ডারটি পেয়েছি। ২৪ ঘন্টার মধ্যে আপনার ওয়েবসাইট লাইভ/পাবলিশ করা হবে।</p>
-            <button class="btn-ok" id="successOkBtn">ঠিক আছে</button>
-        </div>
-    </div>
+    <script>
+        // ============================================================
+        //   MeghNin - v16 (dashboard stripped, ready for custom design)
+        // ============================================================
 
-    <!-- ============================================================ -->
-    <!--   VIEWER PAGE — for #view?id=xyz (real working site view)    -->
-    <!-- ============================================================ -->
-    <div id="page-view" style="display:none; position:fixed; inset:0; z-index:30000; background:#fff;">
-        <div id="viewLoading" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); font-size:18px; color:#555; font-family:sans-serif;">⏳ সাইট লোড হচ্ছে... অপেক্ষা করুন।</div>
-        <iframe id="userSiteFrame" style="width:100%; height:100%; border:none; display:none;" sandbox="allow-scripts allow-forms allow-modals allow-popups"></iframe>
-    </div>
-
-    <!-- ============================================================ -->
-    <!--   SCRIPTS — Firebase + All Logic                            -->
-    <!-- ============================================================ -->
-    <script type="module">
-        // =====================================================
-        //   Firebase Config (your real credentials)
-        // =====================================================
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getDatabase, ref, set, get, child, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyAcNP6lvA9hiigmbnDttT3Yi6S7QhCKkfA",
-            authDomain: "web-hosting-62c54.firebaseapp.com",
-            databaseURL: "https://web-hosting-62c54-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "web-hosting-62c54",
-            storageBucket: "web-hosting-62c54.firebasestorage.app",
-            messagingSenderId: "597142645426",
-            appId: "1:597142645426:web:93ca5fc9c8786122ca77ab"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getDatabase(app);
-        const auth = getAuth(app);
-
-        window.__db = db;
-        window.__auth = auth;
-
-        // =====================================================
-        //   VIEWER PAGE (real #view?id=xyz URL support)
-        // =====================================================
-        async function loadViewerSite() {
-            const hash = window.location.hash;
-            if (!hash.startsWith('#view')) return;
-
-            const urlParams = new URLSearchParams(hash.split('?')[1]);
-            const siteId = urlParams.get('id');
-            const iframe = document.getElementById('userSiteFrame');
-            const loading = document.getElementById('viewLoading');
-
-            if (!siteId) {
-                loading.innerText = "❌ কোনো সাইট আইডি দেওয়া হয়নি।";
-                return;
-            }
-            loading.style.display = 'block';
-            iframe.style.display = 'none';
-
-            try {
-                const snapshot = await get(child(ref(db), `sites/${siteId}`));
-                if (snapshot.exists()) {
-                    const data = snapshot.val();
-                    document.title = siteId + ' — MeghNin';
-                    iframe.srcdoc = data.html;
-                    iframe.style.display = 'block';
-                    loading.style.display = 'none';
-                } else {
-                    loading.innerText = "❌ দুঃখিত! এই নামে কোনো সাইট পাওয়া যায়নি।";
-                }
-            } catch (error) {
-                loading.innerText = "❌ সমস্যা হয়েছে: " + error.message;
-            }
-        }
-
-        function handleRouting() {
-            const hash = window.location.hash || '#home';
-            const pageView = document.getElementById('page-view');
-
-            if (hash.startsWith('#view')) {
-                pageView.style.display = 'block';
-                document.body.style.overflow = 'hidden';
-                loadViewerSite();
-            } else {
-                pageView.style.display = 'none';
-                document.body.style.overflow = '';
-            }
-        }
-
-        window.addEventListener('hashchange', handleRouting);
-        window.addEventListener('load', handleRouting);
-
-        // =====================================================
-        //   CLOUD ANIMATION (original MeghNin design)
-        // =====================================================
         function makeCloudTemplates(dpr, count, baseSize) {
             const templates = [];
             function createCloudTemplate(index, size) {
@@ -1949,8 +2011,10 @@
                 off.height = canvasSize;
                 const octx = off.getContext('2d');
                 octx.clearRect(0, 0, canvasSize, canvasSize);
+
                 const cx = canvasSize / 2;
                 const cy = canvasSize / 2;
+
                 octx.save();
                 octx.translate(cx, cy);
                 octx.scale(dpr, dpr);
@@ -1965,6 +2029,7 @@
 
                 const blobs = [];
                 const blobCount = 12 + Math.floor(random() * 6);
+
                 for (let i = 0; i < blobCount; i++) {
                     const angle = random() * Math.PI * 2;
                     const radiusFromCenter = random();
@@ -1973,73 +2038,125 @@
                     const py = Math.sin(angle) * distance * 0.7;
                     const sizeFactor = 1 - radiusFromCenter * 0.6;
                     const blobRadius = size * (0.45 + random() * 0.35) * sizeFactor;
-                    blobs.push({ x: px, y: py, r: blobRadius, shade: random() * 0.5 + 0.5 });
+
+                    blobs.push({
+                        x: px, y: py, r: blobRadius,
+                        shade: random() * 0.5 + 0.5
+                    });
                 }
                 blobs.sort((a, b) => a.y - b.y);
 
                 for (const blob of blobs) {
                     if (blob.y > 0) {
-                        const sg = octx.createRadialGradient(blob.x, blob.y + blob.r * 0.4, 0, blob.x, blob.y + blob.r * 0.4, blob.r * 1.2);
-                        const sa = 0.18 * blob.shade;
-                        sg.addColorStop(0, `rgba(170, 195, 230, ${sa})`);
-                        sg.addColorStop(1, `rgba(170, 195, 230, 0)`);
-                        octx.fillStyle = sg;
+                        const shadowGradient = octx.createRadialGradient(
+                            blob.x, blob.y + blob.r * 0.4, 0,
+                            blob.x, blob.y + blob.r * 0.4, blob.r * 1.2
+                        );
+                        const shadowAlpha = 0.18 * blob.shade;
+                        shadowGradient.addColorStop(0, `rgba(170, 195, 230, ${shadowAlpha})`);
+                        shadowGradient.addColorStop(1, `rgba(170, 195, 230, 0)`);
+                        octx.fillStyle = shadowGradient;
                         octx.beginPath();
                         octx.arc(blob.x, blob.y + blob.r * 0.4, blob.r * 1.2, 0, Math.PI * 2);
                         octx.fill();
                     }
                 }
+
                 for (const blob of blobs) {
-                    const g = octx.createRadialGradient(blob.x - blob.r * 0.35, blob.y - blob.r * 0.35, 0, blob.x, blob.y, blob.r);
-                    const b = blob.shade;
-                    g.addColorStop(0, `rgba(255, 255, 255, ${0.95 * b})`);
-                    g.addColorStop(0.35, `rgba(255, 255, 255, ${0.92 * b})`);
-                    g.addColorStop(0.7, `rgba(235, 242, 252, ${0.78 * b})`);
-                    g.addColorStop(0.9, `rgba(200, 215, 240, ${0.35 * b})`);
-                    g.addColorStop(1, `rgba(200, 215, 240, 0)`);
-                    octx.fillStyle = g;
+                    const gradient = octx.createRadialGradient(
+                        blob.x - blob.r * 0.35,
+                        blob.y - blob.r * 0.35,
+                        0,
+                        blob.x, blob.y, blob.r
+                    );
+                    const brightness = blob.shade;
+                    gradient.addColorStop(0, `rgba(255, 255, 255, ${0.95 * brightness})`);
+                    gradient.addColorStop(0.35, `rgba(255, 255, 255, ${0.92 * brightness})`);
+                    gradient.addColorStop(0.7, `rgba(235, 242, 252, ${0.78 * brightness})`);
+                    gradient.addColorStop(0.9, `rgba(200, 215, 240, ${0.35 * brightness})`);
+                    gradient.addColorStop(1, `rgba(200, 215, 240, 0)`);
+                    octx.fillStyle = gradient;
                     octx.beginPath();
                     octx.arc(blob.x, blob.y, blob.r, 0, Math.PI * 2);
                     octx.fill();
                 }
+
                 octx.globalCompositeOperation = 'lighter';
                 for (const blob of blobs) {
                     if (blob.y < 0) {
-                        const hg = octx.createRadialGradient(blob.x - blob.r * 0.4, blob.y - blob.r * 0.4, 0, blob.x - blob.r * 0.2, blob.y - blob.r * 0.2, blob.r * 0.7);
-                        hg.addColorStop(0, `rgba(255, 255, 255, ${0.35 * blob.shade})`);
-                        hg.addColorStop(1, `rgba(255, 255, 255, 0)`);
-                        octx.fillStyle = hg;
+                        const hlGradient = octx.createRadialGradient(
+                            blob.x - blob.r * 0.4,
+                            blob.y - blob.r * 0.4,
+                            0,
+                            blob.x - blob.r * 0.2,
+                            blob.y - blob.r * 0.2,
+                            blob.r * 0.7
+                        );
+                        hlGradient.addColorStop(0, `rgba(255, 255, 255, ${0.35 * blob.shade})`);
+                        hlGradient.addColorStop(1, `rgba(255, 255, 255, 0)`);
+                        octx.fillStyle = hlGradient;
                         octx.beginPath();
                         octx.arc(blob.x - blob.r * 0.2, blob.y - blob.r * 0.2, blob.r * 0.7, 0, Math.PI * 2);
                         octx.fill();
                     }
                 }
                 octx.restore();
-                return { canvas: off, size, width: canvasSize / dpr, height: canvasSize / dpr };
+
+                return {
+                    canvas: off,
+                    size: size,
+                    width: canvasSize / dpr,
+                    height: canvasSize / dpr
+                };
             }
-            for (let i = 0; i < count; i++) templates.push(createCloudTemplate(i, baseSize + i * 15));
+            for (let i = 0; i < count; i++) {
+                templates.push(createCloudTemplate(i, baseSize + i * 15));
+            }
             return templates;
         }
 
+        // ============================================================
+        //   MAIN WEBSITE CLOUDS
+        // ============================================================
         (function () {
             const canvas = document.getElementById('cloudCanvas');
             const ctx = canvas.getContext('2d');
-            let width = window.innerWidth, height = window.innerHeight;
+
+            let width = window.innerWidth;
+            let height = window.innerHeight;
             let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
             function resizeCanvas() {
-                width = window.innerWidth; height = window.innerHeight;
+                width = window.innerWidth;
+                height = window.innerHeight;
                 dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-                canvas.width = width * dpr; canvas.height = height * dpr;
-                canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
+                canvas.width = width * dpr;
+                canvas.height = height * dpr;
+                canvas.style.width = width + 'px';
+                canvas.style.height = height + 'px';
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             }
             resizeCanvas();
             window.addEventListener('resize', resizeCanvas);
 
             const CLOUD_TEMPLATES = makeCloudTemplates(dpr, 3, 40);
-            const PROTECTED_SELECTORS = 'h1,h2,h3,h4,h5,h6,p,span,a,button,label,select,input,summary,details,.btn-teal,.btn-outline-teal,.btn-pricing,.btn-auth-submit,.brand,.nav-links,.nav-actions,.nav-links a,.feature-card,.why-card,.pricing-card,.faq-item,.footer-col,.footer-brand,.hero-code-box,.code-list li,.hero-badge,.price,.pricing-features,.section-title,.section-subtitle,.social-icon,.container,.header-container';
-            let protectedRects = [], rectsCacheTime = 0;
+
+            const PROTECTED_SELECTORS = [
+                'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+                'p', 'span', 'a', 'button', 'label', 'select', 'input',
+                'summary', 'details',
+                '.btn-teal', '.btn-outline-teal', '.btn-pricing', '.btn-auth-submit',
+                '.brand', '.nav-links', '.nav-actions', '.nav-links a',
+                '.feature-card', '.why-card', '.pricing-card',
+                '.faq-item', '.footer-col', '.footer-brand',
+                '.hero-code-box', '.code-list li',
+                '.hero-badge', '.price', '.pricing-features',
+                '.section-title', '.section-subtitle',
+                '.social-icon', '.container', '.header-container'
+            ].join(',');
+
+            let protectedRects = [];
+            let rectsCacheTime = 0;
             const RECT_CACHE_MS = 300;
 
             function refreshProtectedRects() {
@@ -2048,38 +2165,55 @@
                 for (const el of elements) {
                     if (el.offsetWidth === 0 || el.offsetHeight === 0) continue;
                     const rect = el.getBoundingClientRect();
-                    protectedRects.push({ left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom });
+                    protectedRects.push({
+                        left: rect.left, top: rect.top,
+                        right: rect.right, bottom: rect.bottom
+                    });
                 }
                 rectsCacheTime = performance.now();
             }
+
             window.addEventListener('load', refreshProtectedRects);
-            window.addEventListener('scroll', () => { if (performance.now() - rectsCacheTime > 100) refreshProtectedRects(); }, { passive: true });
+            window.addEventListener('scroll', () => {
+                if (performance.now() - rectsCacheTime > 100) refreshProtectedRects();
+            }, { passive: true });
             window.addEventListener('resize', refreshProtectedRects);
 
             function isOverProtectedElement(x, y, buffer = 15) {
                 if (performance.now() - rectsCacheTime > RECT_CACHE_MS) refreshProtectedRects();
                 for (const r of protectedRects) {
-                    if (x >= r.left - buffer && x <= r.right + buffer && y >= r.top - buffer && y <= r.bottom + buffer) return true;
+                    if (x >= r.left - buffer && x <= r.right + buffer &&
+                        y >= r.top - buffer && y <= r.bottom + buffer) {
+                        return true;
+                    }
                 }
                 return false;
             }
+
             function cloudOverlapsProtected(cx, cy, radius) {
                 if (performance.now() - rectsCacheTime > RECT_CACHE_MS) refreshProtectedRects();
                 for (const r of protectedRects) {
                     const closestX = Math.max(r.left, Math.min(cx, r.right));
                     const closestY = Math.max(r.top, Math.min(cy, r.bottom));
-                    const dx = cx - closestX, dy = cy - closestY;
+                    const dx = cx - closestX;
+                    const dy = cy - closestY;
+                    const distSq = dx * dx + dy * dy;
                     const safeDist = radius + 10;
-                    if (dx * dx + dy * dy < safeDist * safeDist) return true;
+                    if (distSq < safeDist * safeDist) return true;
                 }
                 return false;
             }
-            function isSafeZone(x, y, buffer = 20) { return !isOverProtectedElement(x, y, buffer); }
+
+            function isSafeZone(x, y, buffer = 20) {
+                return !isOverProtectedElement(x, y, buffer);
+            }
 
             class CloudParticle {
                 constructor(x, y, isBurst = false, isWelcome = false, isTransition = false) {
                     this.x = x; this.y = y;
-                    this.isBurst = isBurst; this.isWelcome = isWelcome; this.isTransition = isTransition;
+                    this.isBurst = isBurst;
+                    this.isWelcome = isWelcome;
+                    this.isTransition = isTransition;
                     this.template = CLOUD_TEMPLATES[Math.floor(Math.random() * CLOUD_TEMPLATES.length)];
                     this.z = 0.6 + Math.random() * 0.8;
                     this.baseSize = isBurst ? 1.4 : (isWelcome ? 1.2 : (isTransition ? 1.6 : 0.9));
@@ -2135,6 +2269,7 @@
 
             const particles = [];
             const MAX_PARTICLES = 25;
+
             window.__mainParticles = particles;
             window.__mainAddParticle = function(x, y, isBurst, isWelcome, isTransition) {
                 if (!isWelcome && !isTransition && !isSafeZone(x, y, 15)) return;
@@ -2162,59 +2297,127 @@
             }
             animate();
 
+            let welcomeActive = false;
+            function startWelcomeAnimation() {
+                welcomeActive = true;
+                const sides = ['top', 'bottom', 'left', 'right'];
+                const particlesPerSide = 6;
+                const totalDuration = 1800;
+                const spawnInterval = totalDuration / (sides.length * particlesPerSide);
+                let totalSpawned = 0;
+                const totalToSpawn = sides.length * particlesPerSide;
+                const welcomeSpawner = setInterval(() => {
+                    if (!welcomeActive) { clearInterval(welcomeSpawner); return; }
+                    const side = sides[totalSpawned % sides.length];
+                    let x, y, vx, vy;
+                    const targetX = width / 2 + (Math.random() - 0.5) * width * 0.7;
+                    const targetY = height / 2 + (Math.random() - 0.5) * height * 0.6;
+                    switch(side) {
+                        case 'top': x = Math.random() * width; y = -100;
+                            vx = (targetX - x) * 0.008; vy = (targetY - y) * 0.008; break;
+                        case 'bottom': x = Math.random() * width; y = height + 100;
+                            vx = (targetX - x) * 0.008; vy = (targetY - y) * 0.008; break;
+                        case 'left': x = -100; y = Math.random() * height;
+                            vx = (targetX - x) * 0.008; vy = (targetY - y) * 0.008; break;
+                        case 'right': x = width + 100; y = Math.random() * height;
+                            vx = (targetX - x) * 0.008; vy = (targetY - y) * 0.008; break;
+                    }
+                    const p = new CloudParticle(x, y, true, true);
+                    p.vx = vx; p.vy = vy;
+                    if (particles.length >= MAX_PARTICLES + 10) particles.shift();
+                    particles.push(p);
+                    totalSpawned++;
+                    if (totalSpawned >= totalToSpawn) clearInterval(welcomeSpawner);
+                }, spawnInterval);
+                setTimeout(() => { welcomeActive = false; }, 2000);
+            }
+
+            window.addEventListener('load', () => {
+                setTimeout(startWelcomeAnimation, 100);
+            });
+
+            let lastMouseX = null, lastMouseY = null, mouseThrottle = 0;
+
             window.addEventListener('mousemove', (e) => {
-                if (window.__authOpen || window.__howOpen || window.__dashOpen) return;
+                if (welcomeActive || window.__authOpen || window.__howOpen || window.__dashOpen) return;
+                const now = performance.now();
+                if (now - mouseThrottle < 40) return;
+                mouseThrottle = now;
                 const x = e.clientX, y = e.clientY;
-                if (!isSafeZone(x, y, 25)) return;
-                addParticle(x, y, false);
+                if (!isSafeZone(x, y, 25)) { lastMouseX = x; lastMouseY = y; return; }
+                if (lastMouseX !== null) {
+                    const dx = x - lastMouseX, dy = y - lastMouseY;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    const count = Math.min(1, Math.max(1, Math.floor(dist / 60)));
+                    for (let i = 0; i < count; i++) {
+                        addParticle(x + (Math.random() - 0.5) * 25, y + (Math.random() - 0.5) * 25, false);
+                    }
+                } else {
+                    addParticle(x, y, false);
+                }
+                lastMouseX = x; lastMouseY = y;
+            });
+
+            window.addEventListener('mouseleave', () => { lastMouseX = null; lastMouseY = null; });
+
+            function handleTouch(e) {
+                if (welcomeActive || window.__authOpen || window.__howOpen || window.__dashOpen) return;
+                const touches = e.touches.length ? e.touches : e.changedTouches;
+                for (let i = 0; i < touches.length; i++) {
+                    const touch = touches[i];
+                    const x = touch.clientX, y = touch.clientY;
+                    if (!isSafeZone(x, y, 25)) continue;
+                    for (let j = 0; j < 4; j++) {
+                        const angle = Math.random() * Math.PI * 2;
+                        const radius = Math.random() * 50;
+                        addParticle(x + Math.cos(angle) * radius, y + Math.sin(angle) * radius, true);
+                    }
+                }
+            }
+
+            window.addEventListener('touchstart', handleTouch, { passive: true });
+            window.addEventListener('touchmove', (e) => {
+                if (welcomeActive || window.__authOpen || window.__howOpen || window.__dashOpen) return;
+                const now = performance.now();
+                if (now - mouseThrottle < 50) return;
+                mouseThrottle = now;
+                for (let i = 0; i < e.touches.length; i++) {
+                    const touch = e.touches[i];
+                    if (!isSafeZone(touch.clientX, touch.clientY, 25)) continue;
+                    addParticle(touch.clientX, touch.clientY, false);
+                }
+            }, { passive: true });
+
+            window.addEventListener('mousedown', (e) => {
+                if (welcomeActive || window.__authOpen || window.__howOpen || window.__dashOpen) return;
+                if (!isSafeZone(e.clientX, e.clientY, 25)) return;
+                for (let j = 0; j < 4; j++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const radius = Math.random() * 45;
+                    addParticle(e.clientX + Math.cos(angle) * radius, e.clientY + Math.sin(angle) * radius, true);
+                }
             });
         })();
 
-        // =====================================================
-        //   SHARED CLOUD JOURNEY HELPER
-        // =====================================================
-        window.__cloudJourney = function(callback, totalSpawn = 28) {
-            const width = window.innerWidth, height = window.innerHeight;
-            let spawned = 0;
-            const spawner = setInterval(() => {
-                if (spawned >= totalSpawn) { clearInterval(spawner); return; }
-                const side = Math.floor(Math.random() * 4);
-                let x, y, vx, vy;
-                const targetX = width / 2 + (Math.random() - 0.5) * width * 0.5;
-                const targetY = height / 2 + (Math.random() - 0.5) * height * 0.4;
-                switch(side) {
-                    case 0: x = Math.random() * width; y = -100; break;
-                    case 1: x = Math.random() * width; y = height + 100; break;
-                    case 2: x = -100; y = Math.random() * height; break;
-                    case 3: x = width + 100; y = Math.random() * height; break;
-                }
-                vx = (targetX - x) * 0.012; vy = (targetY - y) * 0.012;
-                window.__mainAddParticle(x, y, true, false, true);
-                const p = window.__mainParticles[window.__mainParticles.length - 1];
-                if (p) { p.vx = vx; p.vy = vy; }
-                spawned++;
-            }, 45);
-            setTimeout(callback, 1100);
-        };
-
-        // =====================================================
+        // ============================================================
         //   SMOOTH NAV
-        // =====================================================
-        document.querySelectorAll('.nav-links a, .footer-col a[href^="#"]').forEach(link => {
-            link.addEventListener('click', (e) => {
-                const href = link.getAttribute('href');
-                if (!href || href === '#' || !href.startsWith('#')) return;
-                if (href.startsWith('#view')) return;
-                const target = document.querySelector(href);
-                if (!target) return;
-                e.preventDefault();
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // ============================================================
+        (function () {
+            document.querySelectorAll('.nav-links a, .footer-col a[href^="#"]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href');
+                    if (!href || href === '#' || !href.startsWith('#')) return;
+                    const target = document.querySelector(href);
+                    if (!target) return;
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
             });
-        });
+        })();
 
-        // =====================================================
+        // ============================================================
         //   PRICING SELECTION
-        // =====================================================
+        // ============================================================
         (function () {
             const cards = document.querySelectorAll('.pricing-card');
             cards.forEach(card => {
@@ -2235,629 +2438,15 @@
             });
         })();
 
-        // =====================================================
-        //   AUTH + DASHBOARD
-        // =====================================================
-        const registerFullscreen = document.getElementById('registerFullscreen');
-        const loginFullscreen = document.getElementById('loginFullscreen');
-        const dashboardFullscreen = document.getElementById('dashboardFullscreen');
-        const transitionOverlay = document.getElementById('transitionOverlay');
-
-        let authOpen = false, dashOpen = false;
-
-        function openAuth(target) {
-            if (authOpen || dashOpen) return;
-            window.__authOpen = true;
-            window.__cloudJourney(() => {
-                transitionOverlay.classList.add('active');
-                setTimeout(() => {
-                    if (target === 'register') registerFullscreen.classList.add('active');
-                    else loginFullscreen.classList.add('active');
-                    authOpen = true;
-                    document.body.style.overflow = 'hidden';
-                }, 300);
-                setTimeout(() => { transitionOverlay.classList.remove('active'); }, 600);
-            });
-        }
-
-        function closeAuth() {
-            if (!authOpen) return;
-            window.__authOpen = false;
-            transitionOverlay.classList.add('active');
-            setTimeout(() => {
-                registerFullscreen.classList.remove('active');
-                loginFullscreen.classList.remove('active');
-                authOpen = false;
-                document.body.style.overflow = '';
-            }, 300);
-            setTimeout(() => {
-                window.__cloudJourney(() => { transitionOverlay.classList.remove('active'); }, 30);
-            }, 300);
-        }
-
-        function switchAuth(from, to) {
-            transitionOverlay.classList.add('active');
-            setTimeout(() => { from.classList.remove('active'); }, 300);
-            setTimeout(() => {
-                window.__cloudJourney(() => {
-                    to.classList.add('active');
-                    setTimeout(() => { transitionOverlay.classList.remove('active'); }, 300);
-                }, 24);
-            }, 300);
-        }
-
-        // ====== REGISTER = Firebase user creation ======
-        document.getElementById('registerForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const name = document.getElementById('regName').value.trim();
-            const phone = document.getElementById('regPhone').value.trim();
-            const password = document.getElementById('regPassword').value;
-
-            if (!name) { alert('আপনার নাম লিখুন'); return; }
-            if (!/^01[3-9]\d{8}$/.test(phone)) { alert('সঠিক বাংলাদেশী মোবাইল নাম্বার দিন'); return; }
-            if (password.length < 8 || !/[0-9]/.test(password) || !/[^A-Za-z0-9]/.test(password)) {
-                alert('কমপক্ষে ৮ অক্ষর, ১টি সংখ্যা ও ১টি বিশেষ চিহ্ন সহ পাসওয়ার্ড দিন');
-                return;
-            }
-
-            // Firebase user তৈরি
-            try {
-                const { createUserWithEmailAndPassword } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js");
-                const fakeEmail = phone + '@meghnin.local';
-                await createUserWithEmailAndPassword(auth, fakeEmail, password);
-                // save user data
-                await set(ref(db, 'users/' + phone), { name, phone, createdAt: Date.now() });
-            } catch (err) {
-                if (err.code !== 'auth/email-already-in-use') {
-                    console.warn('register warn:', err.message);
-                }
-            }
-
-            openDashboardFromAuth(name, phone);
-        });
-
-        // ====== LOGIN = Firebase email login ======
-        document.getElementById('loginForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const email = document.getElementById('loginEmail').value.trim();
-            const password = document.getElementById('loginPassword').value;
-
-            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('সঠিক ইমেইল দিন'); return; }
-            if (!password) { alert('পাসওয়ার্ড দিন'); return; }
-
-            try {
-                await signInWithEmailAndPassword(auth, email, password);
-                // load user name
-                const phone = email.split('@')[0];
-                const snap = await get(child(ref(db), 'users/' + phone));
-                let name = phone;
-                if (snap.exists()) name = snap.val().name || phone;
-                openDashboardFromAuth(name, phone);
-            } catch (err) {
-                alert('লগইন ব্যর্থ: ' + err.message);
-            }
-        });
-
-        document.getElementById('registerBtn').addEventListener('click', () => openAuth('register'));
-        document.getElementById('heroRegisterBtn').addEventListener('click', () => openAuth('register'));
-        document.getElementById('registerClose').addEventListener('click', closeAuth);
-        document.getElementById('loginClose').addEventListener('click', closeAuth);
-        document.getElementById('loginLink').addEventListener('click', (e) => { e.preventDefault(); switchAuth(registerFullscreen, loginFullscreen); });
-        document.getElementById('registerLink').addEventListener('click', (e) => { e.preventDefault(); switchAuth(loginFullscreen, registerFullscreen); });
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && authOpen) closeAuth();
-        });
-
-        // পাসওয়ার্ড স্ট্রেংথ
-        const pwInput = document.getElementById('regPassword');
-        const pwBar = document.getElementById('pwStrengthBar');
-        const pwHint = document.getElementById('pwHint');
-        pwInput.addEventListener('input', () => {
-            const val = pwInput.value;
-            let score = 0;
-            if (val.length >= 8) score++;
-            if (/[A-Z]/.test(val)) score++;
-            if (/[0-9]/.test(val)) score++;
-            if (/[^A-Za-z0-9]/.test(val)) score++;
-            if (val.length >= 12) score++;
-            const widths = ['0%', '25%', '50%', '75%', '90%', '100%'];
-            const colors = ['#e2e8f0', '#ef4444', '#f59e0b', '#eab308', '#10b981', '#0d9488'];
-            pwBar.style.width = widths[score];
-            pwBar.style.background = colors[score];
-            if (score <= 1) pwHint.textContent = 'দুর্বল পাসওয়ার্ড';
-            else if (score <= 3) pwHint.textContent = 'মাঝারি পাসওয়ার্ড';
-            else pwHint.textContent = 'শক্তিশালী পাসওয়ার্ড ✓';
-        });
-
-        // ====== OPEN DASHBOARD (after register/login) ======
-        function openDashboardFromAuth(userName, userPhone) {
-            authOpen = false;
-            window.__authOpen = false;
-            window.__dashOpen = true;
-
-            registerFullscreen.classList.remove('active');
-            loginFullscreen.classList.remove('active');
-
-            document.getElementById('dashUserName').textContent = userName || 'User';
-            document.getElementById('dashAvatar').textContent = (userName || 'U').charAt(0).toUpperCase();
-            window.__currentUserPhone = userPhone;
-
-            transitionOverlay.classList.add('active');
-            setTimeout(() => {
-                dashboardFullscreen.classList.add('active');
-                dashOpen = true;
-                document.body.style.overflow = 'hidden';
-                loadMyWebsites(userPhone);
-            }, 300);
-            setTimeout(() => {
-                window.__cloudJourney(() => { transitionOverlay.classList.remove('active'); }, 28);
-            }, 500);
-        }
-
-        function closeDashboard() {
-            if (!dashOpen) return;
-            window.__dashOpen = false;
-            signOut(auth).catch(()=>{});
-            transitionOverlay.classList.add('active');
-            setTimeout(() => {
-                dashboardFullscreen.classList.remove('active');
-                dashOpen = false;
-                document.body.style.overflow = '';
-            }, 300);
-            setTimeout(() => {
-                window.__cloudJourney(() => { transitionOverlay.classList.remove('active'); }, 30);
-            }, 300);
-        }
-        document.getElementById('dashLogout').addEventListener('click', closeDashboard);
-
-        // =====================================================
-        //   DASHBOARD — Tabs + Upload + Preview + Plan + Submit
-        // =====================================================
-        document.querySelectorAll('.dash-nav-item').forEach(item => {
-            item.addEventListener('click', () => {
-                document.querySelectorAll('.dash-nav-item').forEach(i => i.classList.remove('active'));
-                item.classList.add('active');
-                const target = item.getAttribute('data-dash-page');
-                document.querySelectorAll('.dash-page').forEach(p => p.classList.remove('active'));
-                document.getElementById('dashPage' + target.charAt(0).toUpperCase() + target.slice(1)).classList.add('active');
-                if (target === 'websites' && window.__currentUserPhone) {
-                    loadMyWebsites(window.__currentUserPhone);
-                }
-            });
-        });
-
-        // Tab toggle
-        document.querySelectorAll('.tab-toggle button').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.tab-toggle button').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                const tab = btn.getAttribute('data-tab');
-                document.getElementById('tabCode').style.display = tab === 'code' ? 'block' : 'none';
-                document.getElementById('tabFile').style.display = tab === 'file' ? 'block' : 'none';
-            });
-        });
-
-        const codeInput = document.getElementById('codeInput');
-        const previewContainer = document.getElementById('previewContainer');
-
-        function createEmptyPreview() {
-            const div = document.createElement('div');
-            div.className = 'preview-empty';
-            div.innerHTML = `
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                <p>কোড দিলে এখানে লাইভ প্রিভিউ দেখা যাবে</p>
-            `;
-            return div;
-        }
-        function renderPreview(code) {
-            previewContainer.innerHTML = '';
-            const frame = document.createElement('div');
-            frame.className = 'preview-frame';
-            const iframe = document.createElement('iframe');
-            iframe.setAttribute('sandbox', 'allow-same-origin allow-scripts');
-            iframe.srcdoc = code;
-            frame.appendChild(iframe);
-            previewContainer.appendChild(frame);
-        }
-
-        let previewTimer = null;
-        codeInput.addEventListener('input', () => {
-            if (previewTimer) clearTimeout(previewTimer);
-            previewTimer = setTimeout(() => {
-                const code = codeInput.value.trim();
-                if (!code) {
-                    previewContainer.innerHTML = '';
-                    previewContainer.appendChild(createEmptyPreview());
-                    return;
-                }
-                renderPreview(code);
-            }, 500);
-        });
-
-        // File upload
-        const fileUploadArea = document.getElementById('fileUploadArea');
-        const fileInput = document.getElementById('fileInput');
-        const fileNameDisplay = document.getElementById('fileNameDisplay');
-        const uploadSuccess = document.getElementById('uploadSuccess');
-
-        fileUploadArea.addEventListener('click', () => fileInput.click());
-        fileUploadArea.addEventListener('dragover', (e) => { e.preventDefault(); fileUploadArea.classList.add('dragover'); });
-        fileUploadArea.addEventListener('dragleave', () => fileUploadArea.classList.remove('dragover'));
-        fileUploadArea.addEventListener('drop', (e) => {
-            e.preventDefault(); fileUploadArea.classList.remove('dragover');
-            if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
-        });
-        fileInput.addEventListener('change', () => { if (fileInput.files.length) handleFile(fileInput.files[0]); });
-
-        function handleFile(file) {
-            if (!file.name.match(/\.(html?)$/i)) { alert('শুধুমাত্র .html ফাইল আপলোড করুন'); return; }
-            if (file.size > 5 * 1024 * 1024) { alert('ফাইল সাইজ ৫MB এর বেশি হতে পারবে না'); return; }
-            fileNameDisplay.textContent = '✓ ' + file.name;
-            uploadSuccess.classList.add('show');
-            setTimeout(() => uploadSuccess.classList.remove('show'), 4000);
-            const reader = new FileReader();
-            reader.onload = (e) => { codeInput.value = e.target.result; renderPreview(e.target.result); };
-            reader.readAsText(file);
-        }
-
-        // Plan select
-        const planItems = document.querySelectorAll('.plan-select-item');
-        const payAmount = document.getElementById('payAmount');
-        planItems.forEach(item => {
-            item.addEventListener('click', () => {
-                planItems.forEach(i => i.classList.remove('selected'));
-                item.classList.add('selected');
-                payAmount.textContent = '৳' + item.getAttribute('data-price');
-            });
-        });
-
-        // ====== SUBMIT ORDER — save to Firebase ======
-        const successModal = document.getElementById('successModal');
-        const successOkBtn = document.getElementById('successOkBtn');
-
-        document.getElementById('submitOrderBtn').addEventListener('click', async () => {
-            const siteName = document.getElementById('siteName').value.trim().toLowerCase();
-            const code = codeInput.value.trim();
-            const selectedPlan = document.querySelector('.plan-select-item.selected');
-            const senderNumber = document.getElementById('senderNumber').value.trim();
-            const trxId = document.getElementById('trxId').value.trim();
-            const btn = document.getElementById('submitOrderBtn');
-
-            if (!siteName) { alert('ওয়েবসাইটের নাম দিন'); return; }
-            if (!/^[a-z0-9-]+$/.test(siteName)) { alert('নামে শুধু ছোট হাতের a-z, 0-9, - ব্যবহার করুন'); return; }
-            if (!code) { alert('কোড দিন বা HTML ফাইল আপলোড করুন'); return; }
-            if (!selectedPlan) { alert('একটি প্ল্যান সিলেক্ট করুন'); return; }
-            if (!/^01[3-9]\d{8}$/.test(senderNumber)) { alert('সঠিক বিকাশ নাম্বার দিন'); return; }
-            if (!trxId || trxId.length < 6) { alert('সঠিক ট্রানজেকশন আইডি দিন'); return; }
-
-            btn.disabled = true;
-            btn.textContent = 'সেভ হচ্ছে...';
-
-            try {
-                // check duplicate
-                const snap = await get(child(ref(db), 'sites/' + siteName));
-                if (snap.exists()) {
-                    alert('❌ দুঃখিত, এই নামটি আগেই নেওয়া হয়েছে। অন্য নাম দিন।');
-                    btn.disabled = false;
-                    btn.textContent = 'অর্ডার সাবমিট করুন';
-                    return;
-                }
-
-                const userPhone = window.__currentUserPhone || 'unknown';
-                const planName = selectedPlan.getAttribute('data-name');
-                const planPrice = selectedPlan.getAttribute('data-price');
-
-                await set(ref(db, 'sites/' + siteName), {
-                    html: code,
-                    createdAt: Date.now(),
-                    paid: false,
-                    ownerPhone: userPhone,
-                    plan: planName,
-                    price: planPrice,
-                    senderNumber: senderNumber,
-                    trxId: trxId,
-                    status: 'pending'
-                });
-
-                successModal.classList.add('show');
-            } catch (err) {
-                alert('❌ সমস্যা: ' + err.message);
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'অর্ডার সাবমিট করুন';
-            }
-        });
-
-        successOkBtn.addEventListener('click', () => {
-            successModal.classList.remove('show');
-            document.getElementById('siteName').value = '';
-            codeInput.value = '';
-            document.getElementById('senderNumber').value = '';
-            document.getElementById('trxId').value = '';
-            fileNameDisplay.textContent = '';
-            uploadSuccess.classList.remove('show');
-            previewContainer.innerHTML = '';
-            previewContainer.appendChild(createEmptyPreview());
-
-            document.querySelectorAll('.dash-nav-item').forEach(i => i.classList.remove('active'));
-            document.querySelector('[data-dash-page="websites"]').classList.add('active');
-            document.getElementById('dashPageOrder').classList.remove('active');
-            document.getElementById('dashPageWebsites').classList.add('active');
-            if (window.__currentUserPhone) loadMyWebsites(window.__currentUserPhone);
-        });
-
-        // ====== Load My Websites ======
-        async function loadMyWebsites(phone) {
-            const list = document.getElementById('websitesList');
-            list.innerHTML = '<div class="empty-state"><h3>লোড হচ্ছে...</h3></div>';
-            try {
-                const snap = await get(child(ref(db), 'sites'));
-                if (!snap.exists()) {
-                    list.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><h3>এখনো কোনো ওয়েবসাইট নেই</h3><p>"নতুন অর্ডার" থেকে আপনার প্রথম ওয়েবসাইট সাবমিট করুন</p></div>';
-                    return;
-                }
-                const sites = snap.val();
-                const baseUrl = window.location.href.split('#')[0];
-                const mine = [];
-                for (const key in sites) {
-                    const s = sites[key];
-                    if (s.ownerPhone === phone) mine.push({ key, ...s });
-                }
-                if (mine.length === 0) {
-                    list.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><h3>এখনো কোনো ওয়েবসাইট নেই</h3><p>"নতুন অর্ডার" থেকে আপনার প্রথম ওয়েবসাইট সাবমিট করুন</p></div>';
-                    return;
-                }
-                list.innerHTML = '';
-                mine.sort((a,b) => b.createdAt - a.createdAt).forEach(site => {
-                    const link = baseUrl + '#view?id=' + site.key;
-                    const date = new Date(site.createdAt).toLocaleDateString('bn-BD');
-                    const isLive = site.paid;
-                    const statusLabel = isLive ? 'লাইভ' : 'ভেরিফাই হচ্ছে';
-                    const statusClass = isLive ? 'live' : 'pending';
-
-                    const item = document.createElement('div');
-                    item.className = 'website-item';
-                    item.innerHTML = `
-                        <div class="website-info">
-                            <div class="website-name">${site.key}.meghnin</div>
-                            <div class="website-meta">
-                                <span>📦 ${site.plan || 'N/A'}</span>
-                                <span>📅 ${date}</span>
-                                <span>💳 ${site.trxId || ''}</span>
-                            </div>
-                            <div class="site-link-box">
-                                <a href="${link}" target="_blank">${link}</a>
-                                <button onclick="copySiteLink('${link}', this)">কপি</button>
-                            </div>
-                        </div>
-                        <span class="status-badge ${statusClass}">${statusLabel}</span>
-                    `;
-                    list.appendChild(item);
-                });
-            } catch (err) {
-                list.innerHTML = `<div class="empty-state"><h3>লোড ব্যর্থ</h3><p>${err.message}</p></div>`;
-            }
-        }
-
-        window.copySiteLink = function(text, btn) {
-            navigator.clipboard.writeText(text).then(() => {
-                const orig = btn.textContent;
-                btn.textContent = 'কপি হয়েছে ✔';
-                setTimeout(() => { btn.textContent = orig; }, 2000);
-            }).catch(err => alert('কপি ব্যর্থ: ' + err));
-        };
-
-        // =====================================================
-        //   ADMIN PANEL (in-dashboard, after login)
-        // =====================================================
-        let isAdmin = false;
-
-        // অ্যাডমিন লগইন — ড্যাশবোর্ড সাইডবারে অ্যাডমিন অপশন
-        // শুধু মোবাইল নাম্বার/ইমেইল 'admin' হলে দেখাবে
-        function checkAdminAccess(email) {
-            // আপনার admin email দিয়ে বদলান
-            return email === 'admin@meghnin.com' || email.startsWith('admin@');
-        }
-
-        // Admin panel dynamic sidebar (after login)
-        onAuthStateChanged(auth, (user) => {
-            if (user && checkAdminAccess(user.email || '')) {
-                // শো admin nav
-                if (!document.getElementById('adminNavBtn')) {
-                    const nav = document.querySelector('.dash-sidebar');
-                    const adminBtn = document.createElement('button');
-                    adminBtn.id = 'adminNavBtn';
-                    adminBtn.className = 'dash-nav-item';
-                    adminBtn.setAttribute('data-dash-page', 'admin');
-                    adminBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> অ্যাডমিন প্যানেল`;
-                    nav.appendChild(adminBtn);
-
-                    // Add admin page
-                    const dashMain = document.querySelector('.dash-main');
-                    const adminPage = document.createElement('div');
-                    adminPage.className = 'dash-page';
-                    adminPage.id = 'dashPageAdmin';
-                    adminPage.innerHTML = `
-                        <h2 class="dash-page-title">অ্যাডমিন প্যানেল</h2>
-                        <p class="dash-page-sub">সব ওয়েবসাইটের তালিকা এবং পেমেন্ট কন্ট্রোল</p>
-                        <div id="adminTableWrap">
-                            <p style="color:#64748b;">লোড হচ্ছে...</p>
-                        </div>
-                    `;
-                    dashMain.appendChild(adminPage);
-
-                    adminBtn.addEventListener('click', () => {
-                        document.querySelectorAll('.dash-nav-item').forEach(i => i.classList.remove('active'));
-                        adminBtn.classList.add('active');
-                        document.querySelectorAll('.dash-page').forEach(p => p.classList.remove('active'));
-                        adminPage.classList.add('active');
-                        loadAdminSites();
-                    });
-                }
-            }
-        });
-
-        async function loadAdminSites() {
-            const wrap = document.getElementById('adminTableWrap');
-            if (!wrap) return;
-            wrap.innerHTML = '<p style="color:#64748b;">লোড হচ্ছে...</p>';
-            try {
-                const snap = await get(child(ref(db), 'sites'));
-                if (!snap.exists()) {
-                    wrap.innerHTML = '<p style="color:#64748b;">কোনো সাইট এখনো তৈরি হয়নি।</p>';
-                    return;
-                }
-                const sites = snap.val();
-                const baseUrl = window.location.href.split('#')[0];
-                const keys = Object.keys(sites).sort((a,b) => sites[b].createdAt - sites[a].createdAt);
-
-                let html = '<table class="admin-table"><thead><tr><th>সাইট</th><th>মালিক</th><th>তারিখ</th><th>পেমেন্ট</th><th>অ্যাকশন</th></tr></thead><tbody>';
-                keys.forEach(key => {
-                    const s = sites[key];
-                    const link = baseUrl + '#view?id=' + key;
-                    const date = new Date(s.createdAt).toLocaleDateString('bn-BD');
-                    html += `<tr>
-                        <td><a href="${link}" target="_blank">${key}.meghnin</a></td>
-                        <td>${s.ownerPhone || '-'}</td>
-                        <td>${date}</td>
-                        <td>${s.paid ? '<span class="admin-paid-badge">✅ Paid</span>' : '❌ Unpaid'}</td>
-                        <td>${!s.paid ? `<button class="admin-paid-btn" onclick="markPaidAdmin('${key}')">Paid করুন</button>` : 'Done'}</td>
-                    </tr>`;
-                });
-                html += '</tbody></table>';
-                wrap.innerHTML = html;
-            } catch (err) {
-                wrap.innerHTML = `<p style="color:#dc2626;">ডাটা লোড ব্যর্থ: ${err.message}</p>`;
-            }
-        }
-
-        window.markPaidAdmin = async function(siteId) {
-            if (!confirm(`নিশ্চিত ${siteId} কে Paid হিসেবে মার্ক করতে চান?`)) return;
-            try {
-                await update(ref(db, `sites/${siteId}`), { paid: true, status: 'live' });
-                loadAdminSites();
-            } catch (err) { alert('সমস্যা: ' + err.message); }
-        };
-
-        // =====================================================
-        //   HOW IT WORKS — CINEMATIC B&W
-        // =====================================================
-        const howFullscreen = document.getElementById('howFullscreen');
-        const howCloseBtn = document.getElementById('howClose');
-        const howBtn = document.getElementById('howItWorksBtn');
-        const howFinishBtn = document.getElementById('howFinishBtn');
-        const howHeading = document.getElementById('howHeading');
-        const howProgressLabel = document.getElementById('howProgressLabel');
-        const steps = Array.from(document.querySelectorAll('.how-step'));
-        const dots = Array.from(document.querySelectorAll('.how-progress-dot'));
-
-        let howOpen = false, currentStep = 0, allTimers = [];
-
-        function clearAllTimers() { allTimers.forEach(t => clearTimeout(t)); allTimers = []; }
-        function trackTimer(t) { allTimers.push(t); return t; }
-
-        function typeText(element, text, speed = 45) {
-            return new Promise((resolve) => {
-                element.innerHTML = '';
-                let i = 0;
-                const cursor = document.createElement('span');
-                cursor.className = 'how-cursor';
-                element.appendChild(cursor);
-                function typeNext() {
-                    if (i < text.length) {
-                        const c = document.createElement('span');
-                        c.className = 'typed-char';
-                        c.textContent = text[i];
-                        element.insertBefore(c, cursor);
-                        i++;
-                        trackTimer(setTimeout(typeNext, speed));
-                    } else {
-                        trackTimer(setTimeout(() => { cursor.style.display = 'none'; resolve(); }, 300));
-                    }
-                }
-                typeNext();
-            });
-        }
-        function typeTextNoCursor(element, text, speed = 25) {
-            return new Promise((resolve) => {
-                element.innerHTML = '';
-                let i = 0;
-                function typeNext() {
-                    if (i < text.length) {
-                        const c = document.createElement('span');
-                        c.className = 'typed-char';
-                        c.textContent = text[i];
-                        element.appendChild(c);
-                        i++;
-                        trackTimer(setTimeout(typeNext, speed));
-                    } else resolve();
-                }
-                typeNext();
-            });
-        }
-        function updateProgress() {
-            dots.forEach((dot, idx) => {
-                dot.classList.remove('active', 'completed');
-                if (idx < currentStep) dot.classList.add('completed');
-                else if (idx === currentStep) dot.classList.add('active');
-            });
-            const bn = ['০১', '০২', '০৩', '০৪', '০৫'];
-            howProgressLabel.textContent = bn[currentStep] + ' / ০৫';
-        }
-        function setupCheckboxes(step) {
-            const checkboxes = step.querySelectorAll('.mini-checkbox');
-            const gotitBtn = step.querySelector('.how-gotit-btn');
-            const subpointItems = step.querySelectorAll('.how-step-subpoints li');
-
-            checkboxes.forEach(cb => cb.classList.remove('checked'));
-            if (gotitBtn) gotitBtn.classList.remove('revealed');
-            subpointItems.forEach((li, idx) => {
-                li.style.opacity = '0';
-                li.style.animation = 'none';
-                trackTimer(setTimeout(() => {
-                    li.style.opacity = '1';
-                    li.style.animation = 'subPointFade 0.6s ease forwards';
-                }, idx * 250 + 100));
-            });
-            checkboxes.forEach(cb => {
-                cb.onclick = function() {
-                    cb.classList.toggle('checked');
-                    const allChecked = Array.from(checkboxes).every(c => c.classList.contains('checked'));
-                    if (allChecked && gotitBtn) gotitBtn.classList.add('revealed');
-                    else if (gotitBtn) gotitBtn.classList.remove('revealed');
-                };
-            });
-        }
-        function showStep(index) {
-            steps.forEach((step, idx) => {
-                step.classList.remove('active', 'exiting');
-                if (idx === index) step.classList.add('active');
-                else if (idx < index) step.classList.add('exiting');
-            });
-            currentStep = index;
-            updateProgress();
-            const step = steps[index];
-            const titleEl = step.querySelector('.how-step-title');
-            const descEl = step.querySelector('.how-step-desc');
-            const titleText = titleEl.getAttribute('data-text') || '';
-            const descText = descEl.getAttribute('data-text') || '';
-            titleEl.innerHTML = '';
-            descEl.innerHTML = '';
-            setupCheckboxes(step);
-            trackTimer(setTimeout(() => {
-                typeText(titleEl, titleText, 50).then(() => {
-                    trackTimer(setTimeout(() => { typeTextNoCursor(descEl, descText, 18); }, 250));
-                });
-            }, 400));
-        }
-        function openHowItWorks() {
-            if (howOpen) return;
-            window.__howOpen = true;
-            const width = window.innerWidth, height = window.innerHeight;
+        // ============================================================
+        //   SHARED CLOUD JOURNEY HELPER
+        // ============================================================
+        window.__cloudJourney = function(callback, totalSpawn = 28) {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
             let spawned = 0;
             const spawner = setInterval(() => {
-                if (spawned >= 28) { clearInterval(spawner); return; }
+                if (spawned >= totalSpawn) { clearInterval(spawner); return; }
                 const side = Math.floor(Math.random() * 4);
                 let x, y, vx, vy;
                 const targetX = width / 2 + (Math.random() - 0.5) * width * 0.5;
@@ -2868,64 +2457,847 @@
                     case 2: x = -100; y = Math.random() * height; break;
                     case 3: x = width + 100; y = Math.random() * height; break;
                 }
-                vx = (targetX - x) * 0.012; vy = (targetY - y) * 0.012;
+                vx = (targetX - x) * 0.012;
+                vy = (targetY - y) * 0.012;
                 window.__mainAddParticle(x, y, true, false, true);
                 const p = window.__mainParticles[window.__mainParticles.length - 1];
                 if (p) { p.vx = vx; p.vy = vy; }
                 spawned++;
             }, 45);
-            setTimeout(() => {
-                transitionOverlay.classList.add('active');
-                setTimeout(() => {
-                    howFullscreen.classList.add('active');
-                    howOpen = true;
-                    document.body.style.overflow = 'hidden';
-                    clearAllTimers();
-                    currentStep = 0;
-                    steps.forEach(s => s.classList.remove('active', 'exiting'));
-                    howHeading.innerHTML = '';
-                    trackTimer(setTimeout(() => {
-                        typeText(howHeading, 'চলুন দেখে নিই MeghNin কিভাবে কাজ করে', 55).then(() => {
-                            trackTimer(setTimeout(() => { showStep(0); }, 500));
-                        });
-                    }, 400));
-                }, 300);
-                setTimeout(() => { transitionOverlay.classList.remove('active'); }, 600);
-            }, 1100);
-        }
-        function closeHowItWorks() {
-            if (!howOpen) return;
-            window.__howOpen = false;
-            clearAllTimers();
-            transitionOverlay.classList.add('active');
-            setTimeout(() => {
-                howFullscreen.classList.remove('active');
-                howOpen = false;
-                document.body.style.overflow = '';
-            }, 300);
-            setTimeout(() => {
-                window.__cloudJourney(() => { transitionOverlay.classList.remove('active'); }, 30);
-            }, 300);
-        }
-        if (howBtn) howBtn.addEventListener('click', openHowItWorks);
-        if (howCloseBtn) howCloseBtn.addEventListener('click', closeHowItWorks);
-        steps.forEach((step, idx) => {
-            const btn = step.querySelector('.how-gotit-btn');
-            if (btn) {
-                btn.addEventListener('click', () => {
-                    if (btn.id === 'howFinishBtn') closeHowItWorks();
-                    else {
-                        const nextIdx = idx + 1;
-                        if (nextIdx < steps.length) { clearAllTimers(); showStep(nextIdx); }
-                    }
+            setTimeout(callback, 1100);
+        };
+
+        // ============================================================
+        //   AUTH SYSTEM (register + login)
+        // ============================================================
+        (function () {
+            const registerFullscreen = document.getElementById('registerFullscreen');
+            const loginFullscreen = document.getElementById('loginFullscreen');
+            const dashboardFullscreen = document.getElementById('dashboardFullscreen');
+            const transitionOverlay = document.getElementById('transitionOverlay');
+
+            let authOpen = false;
+            let dashOpen = false;
+
+            function openAuth(target) {
+                if (authOpen || dashOpen) return;
+                window.__authOpen = true;
+
+                window.__cloudJourney(() => {
+                    transitionOverlay.classList.add('active');
+                    setTimeout(() => {
+                        if (target === 'register') {
+                            registerFullscreen.classList.add('active');
+                        } else {
+                            loginFullscreen.classList.add('active');
+                        }
+                        authOpen = true;
+                        document.body.style.overflow = 'hidden';
+                        setTimeout(() => {
+                            const input = target === 'register'
+                                ? document.getElementById('regName')
+                                : document.getElementById('loginEmail');
+                            if (input) input.focus();
+                        }, 400);
+                    }, 300);
+                    setTimeout(() => {
+                        transitionOverlay.classList.remove('active');
+                    }, 600);
                 });
             }
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && howOpen) closeHowItWorks();
-        });
 
-        console.log('MeghNin — Firebase Live System Ready ✅');
+            function closeAuth(callback) {
+                if (!authOpen) return;
+                window.__authOpen = false;
+
+                transitionOverlay.classList.add('active');
+                setTimeout(() => {
+                    registerFullscreen.classList.remove('active');
+                    loginFullscreen.classList.remove('active');
+                    authOpen = false;
+                    document.body.style.overflow = '';
+                }, 300);
+
+                setTimeout(() => {
+                    window.__cloudJourney(() => {
+                        transitionOverlay.classList.remove('active');
+                        if (typeof callback === 'function') callback();
+                    }, 30);
+                }, 300);
+            }
+
+            function switchAuth(from, to) {
+                transitionOverlay.classList.add('active');
+                setTimeout(() => { from.classList.remove('active'); }, 300);
+                setTimeout(() => {
+                    window.__cloudJourney(() => {
+                        to.classList.add('active');
+                        setTimeout(() => {
+                            const input = to === registerFullscreen
+                                ? document.getElementById('regName')
+                                : document.getElementById('loginEmail');
+                            if (input) input.focus();
+                        }, 400);
+                        setTimeout(() => {
+                            transitionOverlay.classList.remove('active');
+                        }, 300);
+                    }, 24);
+                }, 300);
+            }
+
+            // 🔥 ওপেন ড্যাশবোর্ড
+            function openDashboard(userName) {
+                authOpen = false;
+                window.__authOpen = false;
+                window.__dashOpen = true;
+
+                registerFullscreen.classList.remove('active');
+                loginFullscreen.classList.remove('active');
+
+                const name = userName || 'User';
+                
+                // Avatar update
+                const avatar = document.getElementById('userAvatar');
+                if (avatar) {
+                    avatar.textContent = name.charAt(0).toUpperCase() || 'র';
+                }
+
+                transitionOverlay.classList.add('active');
+                setTimeout(() => {
+                    dashboardFullscreen.classList.add('active');
+                    dashOpen = true;
+                    document.body.style.overflow = 'hidden';
+                }, 300);
+
+                setTimeout(() => {
+                    window.__cloudJourney(() => {
+                        transitionOverlay.classList.remove('active');
+                    }, 28);
+                }, 500);
+            }
+
+            function closeDashboard() {
+                if (!dashOpen) return;
+                window.__dashOpen = false;
+
+                transitionOverlay.classList.add('active');
+                setTimeout(() => {
+                    dashboardFullscreen.classList.remove('active');
+                    dashOpen = false;
+                    document.body.style.overflow = '';
+                }, 300);
+
+                setTimeout(() => {
+                    window.__cloudJourney(() => {
+                        transitionOverlay.classList.remove('active');
+                    }, 30);
+                }, 300);
+            }
+
+            document.getElementById('registerBtn').addEventListener('click', () => openAuth('register'));
+            document.getElementById('heroRegisterBtn').addEventListener('click', () => openAuth('register'));
+            document.getElementById('registerClose').addEventListener('click', () => closeAuth());
+            document.getElementById('loginClose').addEventListener('click', () => closeAuth());
+
+            document.getElementById('loginLink').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchAuth(registerFullscreen, loginFullscreen);
+            });
+            document.getElementById('registerLink').addEventListener('click', (e) => {
+                e.preventDefault();
+                switchAuth(loginFullscreen, registerFullscreen);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (authOpen) closeAuth();
+                }
+            });
+
+            // পাসওয়ার্ড স্ট্রেংথ
+            const pwInput = document.getElementById('regPassword');
+            const pwBar = document.getElementById('pwStrengthBar');
+            const pwHint = document.getElementById('pwHint');
+
+            pwInput.addEventListener('input', () => {
+                const val = pwInput.value;
+                let score = 0;
+                if (val.length >= 8) score++;
+                if (/[A-Z]/.test(val)) score++;
+                if (/[0-9]/.test(val)) score++;
+                if (/[^A-Za-z0-9]/.test(val)) score++;
+                if (val.length >= 12) score++;
+                const widths = ['0%', '25%', '50%', '75%', '90%', '100%'];
+                const colors = ['#e2e8f0', '#ef4444', '#f59e0b', '#eab308', '#10b981', '#0d9488'];
+                pwBar.style.width = widths[score];
+                pwBar.style.background = colors[score];
+                if (score <= 1) pwHint.textContent = 'দুর্বল পাসওয়ার্ড';
+                else if (score <= 3) pwHint.textContent = 'মাঝারি পাসওয়ার্ড';
+                else pwHint.textContent = 'শক্তিশালী পাসওয়ার্ড ✓';
+            });
+
+            // রেজিস্ট্রেশন সাবমিট → ড্যাশবোর্ড
+            document.getElementById('registerForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('regName').value.trim();
+                const phone = document.getElementById('regPhone').value.trim();
+                const password = document.getElementById('regPassword').value;
+
+                if (!name) { alert('আপনার নাম লিখুন'); return; }
+                if (!/^01[3-9]\d{8}$/.test(phone)) {
+                    alert('সঠিক বাংলাদেশী মোবাইল নাম্বার দিন (যেমন: 017XXXXXXXX)');
+                    return;
+                }
+                if (password.length < 8 || !/[0-9]/.test(password) || !/[^A-Za-z0-9]/.test(password)) {
+                    alert('কমপক্ষে ৮ অক্ষর, ১টি সংখ্যা ও ১টি বিশেষ চিহ্ন সহ পাসওয়ার্ড দিন');
+                    return;
+                }
+                openDashboard(name);
+            });
+
+            // লগইন সাবমিট → ড্যাশবোর্ড
+            document.getElementById('loginForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('loginEmail').value.trim();
+                const password = document.getElementById('loginPassword').value;
+
+                if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                    alert('সঠিক ইমেইল অ্যাড্রেস দিন');
+                    return;
+                }
+                if (!password) {
+                    alert('পাসওয়ার্ড দিন');
+                    return;
+                }
+                const displayName = email.split('@')[0];
+                openDashboard(displayName);
+            });
+
+            document.getElementById('forgotPasswordLink').addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('পাসওয়ার্ড রিসেট লিংক আপনার ইমেইলে পাঠানো হবে।');
+            });
+
+            // placeholder logout (if needed)
+            window.closeDashboard = closeDashboard;
+        })();
+
+        // ============================================================
+        //   HOW IT WORKS
+        // ============================================================
+        (function () {
+            const howFullscreen = document.getElementById('howFullscreen');
+            const howCloseBtn = document.getElementById('howClose');
+            const howBtn = document.getElementById('howItWorksBtn');
+            const howFinishBtn = document.getElementById('howFinishBtn');
+            const howHeading = document.getElementById('howHeading');
+            const howProgressLabel = document.getElementById('howProgressLabel');
+            const transitionOverlay = document.getElementById('transitionOverlay');
+
+            const steps = Array.from(document.querySelectorAll('.how-step'));
+            const dots = Array.from(document.querySelectorAll('.how-progress-dot'));
+
+            let howOpen = false;
+            let currentStep = 0;
+            let allTimers = [];
+
+            function clearAllTimers() {
+                allTimers.forEach(t => clearTimeout(t));
+                allTimers = [];
+            }
+            function trackTimer(t) {
+                allTimers.push(t);
+                return t;
+            }
+
+            function typeText(element, text, speed = 45) {
+                return new Promise((resolve) => {
+                    element.innerHTML = '';
+                    let i = 0;
+                    const cursor = document.createElement('span');
+                    cursor.className = 'how-cursor';
+                    element.appendChild(cursor);
+
+                    function typeNext() {
+                        if (i < text.length) {
+                            const char = document.createElement('span');
+                            char.className = 'typed-char';
+                            char.textContent = text[i];
+                            element.insertBefore(char, cursor);
+                            i++;
+                            trackTimer(setTimeout(typeNext, speed));
+                        } else {
+                            trackTimer(setTimeout(() => {
+                                cursor.style.display = 'none';
+                                resolve();
+                            }, 300));
+                        }
+                    }
+                    typeNext();
+                });
+            }
+
+            function typeTextNoCursor(element, text, speed = 25) {
+                return new Promise((resolve) => {
+                    element.innerHTML = '';
+                    let i = 0;
+                    function typeNext() {
+                        if (i < text.length) {
+                            const char = document.createElement('span');
+                            char.className = 'typed-char';
+                            char.textContent = text[i];
+                            element.appendChild(char);
+                            i++;
+                            trackTimer(setTimeout(typeNext, speed));
+                        } else {
+                            resolve();
+                        }
+                    }
+                    typeNext();
+                });
+            }
+
+            function updateProgress() {
+                dots.forEach((dot, idx) => {
+                    dot.classList.remove('active', 'completed');
+                    if (idx < currentStep) dot.classList.add('completed');
+                    else if (idx === currentStep) dot.classList.add('active');
+                });
+                const bn = ['০১', '০২', '০৩', '০৪', '০৫'];
+                howProgressLabel.textContent = bn[currentStep] + ' / ০৫';
+            }
+
+            function setupCheckboxes(step) {
+                const checkboxes = step.querySelectorAll('.mini-checkbox');
+                const gotitBtn = step.querySelector('.how-gotit-btn');
+                const subpointItems = step.querySelectorAll('.how-step-subpoints li');
+
+                checkboxes.forEach(cb => cb.classList.remove('checked'));
+                if (gotitBtn) gotitBtn.classList.remove('revealed');
+
+                subpointItems.forEach((li, idx) => {
+                    li.style.opacity = '0';
+                    li.style.animation = 'none';
+                    trackTimer(setTimeout(() => {
+                        li.style.opacity = '1';
+                        li.style.animation = 'subPointFade 0.6s ease forwards';
+                    }, idx * 250 + 100));
+                });
+
+                checkboxes.forEach(cb => {
+                    cb.onclick = function() {
+                        cb.classList.toggle('checked');
+                        const allChecked = Array.from(checkboxes).every(c => c.classList.contains('checked'));
+                        if (allChecked && gotitBtn) gotitBtn.classList.add('revealed');
+                        else if (gotitBtn) gotitBtn.classList.remove('revealed');
+                    };
+                });
+            }
+
+            function showStep(index) {
+                steps.forEach((step, idx) => {
+                    step.classList.remove('active', 'exiting');
+                    if (idx === index) step.classList.add('active');
+                    else if (idx < index) step.classList.add('exiting');
+                });
+                currentStep = index;
+                updateProgress();
+                const step = steps[index];
+                const titleEl = step.querySelector('.how-step-title');
+                const descEl = step.querySelector('.how-step-desc');
+                const titleText = titleEl.getAttribute('data-text') || '';
+                const descText = descEl.getAttribute('data-text') || '';
+                titleEl.innerHTML = '';
+                descEl.innerHTML = '';
+                setupCheckboxes(step);
+                trackTimer(setTimeout(() => {
+                    typeText(titleEl, titleText, 50).then(() => {
+                        trackTimer(setTimeout(() => {
+                            typeTextNoCursor(descEl, descText, 18);
+                        }, 250));
+                    });
+                }, 400));
+            }
+
+            function openHowItWorks() {
+                if (howOpen) return;
+                window.__howOpen = true;
+
+                const width = window.innerWidth;
+                const height = window.innerHeight;
+                let spawned = 0;
+                const spawner = setInterval(() => {
+                    if (spawned >= 28) { clearInterval(spawner); return; }
+                    const side = Math.floor(Math.random() * 4);
+                    let x, y, vx, vy;
+                    const targetX = width / 2 + (Math.random() - 0.5) * width * 0.5;
+                    const targetY = height / 2 + (Math.random() - 0.5) * height * 0.4;
+                    switch(side) {
+                        case 0: x = Math.random() * width; y = -100; break;
+                        case 1: x = Math.random() * width; y = height + 100; break;
+                        case 2: x = -100; y = Math.random() * height; break;
+                        case 3: x = width + 100; y = Math.random() * height; break;
+                    }
+                    vx = (targetX - x) * 0.012;
+                    vy = (targetY - y) * 0.012;
+                    window.__mainAddParticle(x, y, true, false, true);
+                    const p = window.__mainParticles[window.__mainParticles.length - 1];
+                    if (p) { p.vx = vx; p.vy = vy; }
+                    spawned++;
+                }, 45);
+
+                setTimeout(() => {
+                    transitionOverlay.classList.add('active');
+                    setTimeout(() => {
+                        howFullscreen.classList.add('active');
+                        howOpen = true;
+                        document.body.style.overflow = 'hidden';
+                        clearAllTimers();
+                        currentStep = 0;
+                        steps.forEach(s => s.classList.remove('active', 'exiting'));
+                        howHeading.innerHTML = '';
+                        trackTimer(setTimeout(() => {
+                            typeText(howHeading, 'চলুন দেখে নিই MeghNin কিভাবে কাজ করে', 55).then(() => {
+                                trackTimer(setTimeout(() => {
+                                    showStep(0);
+                                }, 500));
+                            });
+                        }, 400));
+                    }, 300);
+                    setTimeout(() => {
+                        transitionOverlay.classList.remove('active');
+                    }, 600);
+                }, 1100);
+            }
+
+            function closeHowItWorks() {
+                if (!howOpen) return;
+                window.__howOpen = false;
+                clearAllTimers();
+                transitionOverlay.classList.add('active');
+                setTimeout(() => {
+                    howFullscreen.classList.remove('active');
+                    howOpen = false;
+                    document.body.style.overflow = '';
+                }, 300);
+                setTimeout(() => {
+                    const width = window.innerWidth;
+                    const height = window.innerHeight;
+                    let spawned = 0;
+                    const spawner = setInterval(() => {
+                        if (spawned >= 30) { clearInterval(spawner); return; }
+                        const side = Math.floor(Math.random() * 4);
+                        let x, y, vx, vy;
+                        const targetX = width / 2 + (Math.random() - 0.5) * width * 0.5;
+                        const targetY = height / 2 + (Math.random() - 0.5) * height * 0.4;
+                        switch(side) {
+                            case 0: x = Math.random() * width; y = -100; break;
+                            case 1: x = Math.random() * width; y = height + 100; break;
+                            case 2: x = -100; y = Math.random() * height; break;
+                            case 3: x = width + 100; y = Math.random() * height; break;
+                        }
+                        vx = (targetX - x) * 0.012;
+                        vy = (targetY - y) * 0.012;
+                        window.__mainAddParticle(x, y, true, false, true);
+                        const p = window.__mainParticles[window.__mainParticles.length - 1];
+                        if (p) { p.vx = vx; p.vy = vy; }
+                        spawned++;
+                    }, 45);
+                    setTimeout(() => {
+                        transitionOverlay.classList.remove('active');
+                    }, 1200);
+                }, 300);
+            }
+
+            if (howBtn) howBtn.addEventListener('click', openHowItWorks);
+            if (howCloseBtn) howCloseBtn.addEventListener('click', closeHowItWorks);
+
+            steps.forEach((step, idx) => {
+                const btn = step.querySelector('.how-gotit-btn');
+                if (btn) {
+                    btn.addEventListener('click', () => {
+                        if (btn.id === 'howFinishBtn') {
+                            closeHowItWorks();
+                        } else {
+                            const nextIdx = idx + 1;
+                            if (nextIdx < steps.length) {
+                                clearAllTimers();
+                                showStep(nextIdx);
+                            }
+                        }
+                    });
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && howOpen) closeHowItWorks();
+            });
+        })();
+
+        // ============================================================
+        //   DASHBOARD JS (100% your original code)
+        // ============================================================
+        (function() {
+          /* ============================================================
+             1. AVATAR
+             ============================================================ */
+          // Avatar is set from openDashboard
+
+          /* ============================================================
+             2. টাইপিং অ্যানিমেশন (Jungle → Dashboard → MeghNin)
+             ============================================================ */
+          const typedElement = document.getElementById('typedText');
+          if (!typedElement) return;
+
+          const words = ["Jungle", "Dashboard", "MeghNin"];
+          let wordIndex = 0;
+          let charIndex = 0;
+          let isDeleting = false;
+          const typingSpeed = 120;
+          const deletingSpeed = 80;
+          const delayBetweenWords = 1200;
+
+          typedElement.textContent = "";
+
+          function typeAnimation() {
+            const currentWord = words[wordIndex];
+
+            if (isDeleting) {
+              typedElement.textContent = currentWord.substring(0, charIndex - 1);
+              charIndex--;
+              if (charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+              }
+            } else {
+              typedElement.textContent = currentWord.substring(0, charIndex + 1);
+              charIndex++;
+              if (charIndex === currentWord.length) {
+                if (currentWord === "MeghNin") {
+                  typedElement.style.borderRight = "none";
+                  typedElement.style.animation = "glowPulse 3s ease-in-out infinite";
+                  startDissolveTimer();
+                  return;
+                }
+                isDeleting = true;
+                setTimeout(typeAnimation, delayBetweenWords);
+                return;
+              }
+            }
+
+            const delay = isDeleting ? deletingSpeed : typingSpeed;
+            setTimeout(typeAnimation, delay);
+          }
+
+          setTimeout(typeAnimation, 400);
+
+          /* ============================================================
+             3. ৭ সেকেন্ড পর dissolve → ৪ সেকেন্ড অক্ষর ধরে ধরে মুছে যাবে
+             ============================================================ */
+          let dissolveTimer = null;
+          let isDissolved = false;
+
+          function startDissolveTimer() {
+            if (dissolveTimer) clearTimeout(dissolveTimer);
+            dissolveTimer = setTimeout(() => {
+              dissolveWelcome();
+            }, 7000);
+          }
+
+          function dissolveWelcome() {
+            if (isDissolved) return;
+            isDissolved = true;
+
+            const headline = document.getElementById('welcomeHeadline');
+            const welcomeSection = document.getElementById('welcomeSection');
+            if (!headline || !welcomeSection) return;
+
+            const staticSpan = document.getElementById('staticText');
+            const typedSpan = document.getElementById('typedText');
+
+            function wrapChars(el) {
+              if (!el) return [];
+              const text = el.textContent;
+              const frag = document.createDocumentFragment();
+              const chars = [];
+              for (let i = 0; i < text.length; i++) {
+                const ch = text[i];
+                const span = document.createElement('span');
+                span.className = 'char';
+                span.textContent = ch === ' ' ? '\u00A0' : ch;
+                span.style.animation = 'none';
+                frag.appendChild(span);
+                chars.push(span);
+              }
+              el.textContent = '';
+              el.appendChild(frag);
+              return chars;
+            }
+
+            if (typedSpan) {
+              typedSpan.style.borderRight = 'none';
+              typedSpan.style.minWidth = '0';
+            }
+
+            const staticChars = wrapChars(staticSpan);
+            const typedChars = wrapChars(typedSpan);
+            const allChars = [...staticChars, ...typedChars];
+
+            const totalChars = allChars.length;
+            const TOTAL_MS = 4000;
+
+            allChars.forEach((ch, idx) => {
+              const delay = Math.round((idx / totalChars) * (TOTAL_MS * 0.85));
+              setTimeout(() => {
+                ch.classList.add('dissolve');
+              }, delay);
+            });
+
+            setTimeout(() => {
+              welcomeSection.classList.add('collapse');
+              setTimeout(() => {
+                if (welcomeSection.parentNode) {
+                  welcomeSection.parentNode.removeChild(welcomeSection);
+                }
+              }, 950);
+            }, TOTAL_MS + 300);
+          }
+
+          /* ============================================================
+             4. সাইডবার টগল
+             ============================================================ */
+          const sidebarToggle = document.getElementById('sidebarToggle');
+          const sidebar = document.getElementById('sidebar');
+          const overlay = document.getElementById('sidebarOverlay');
+
+          function openSidebar() {
+            if (sidebar) sidebar.classList.add('open');
+            if (overlay) overlay.classList.add('active');
+          }
+          function closeSidebar() {
+            if (sidebar) sidebar.classList.remove('open');
+            if (overlay) overlay.classList.remove('active');
+          }
+
+          if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', function(e) {
+              e.stopPropagation();
+              if (sidebar && sidebar.classList.contains('open')) closeSidebar();
+              else openSidebar();
+            });
+          }
+
+          if (overlay) overlay.addEventListener('click', closeSidebar);
+
+          document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && sidebar && sidebar.classList.contains('open')) closeSidebar();
+          });
+
+          /* ============================================================
+             5. ট্যাব/ভিউ সুইচিং
+             ============================================================ */
+          const allViews = document.querySelectorAll('.view');
+          const sidebarItems = document.querySelectorAll('.sidebar-item[data-view]');
+          const quickActions = document.querySelectorAll('.quick-action[data-view]');
+
+          function switchView(viewKey, opts) {
+            opts = opts || {};
+            allViews.forEach(v => v.classList.remove('active'));
+
+            let target = null;
+            if (viewKey === 'dashboard') {
+              target = document.getElementById('view-dashboard');
+            } else {
+              target = document.getElementById('view-' + viewKey);
+            }
+            if (!target) target = document.getElementById('view-dashboard');
+
+            if (target) {
+              target.classList.remove('active');
+              void target.offsetWidth;
+              target.classList.add('active');
+            }
+
+            sidebarItems.forEach(item => {
+              item.classList.toggle('active', item.getAttribute('data-view') === viewKey);
+            });
+
+            if (!opts.keepSidebar) closeSidebar();
+
+            const mainContent = document.querySelector('.main-content');
+            if (mainContent) mainContent.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+
+          sidebarItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+              e.stopPropagation();
+              const viewKey = this.getAttribute('data-view');
+              switchView(viewKey);
+            });
+          });
+
+          quickActions.forEach(btn => {
+            btn.addEventListener('click', function() {
+              const viewKey = this.getAttribute('data-view');
+              switchView(viewKey);
+            });
+          });
+
+          const brand = document.getElementById('brandName');
+          if (brand) {
+            brand.addEventListener('click', function() {
+              switchView('dashboard');
+              sidebarItems.forEach(item => item.classList.remove('active'));
+            });
+          }
+
+          /* ============================================================
+             6. রিসাইজ ফিক্স
+             ============================================================ */
+          window.addEventListener('resize', function() {
+            if (window.innerWidth > 768 && overlay) overlay.classList.remove('active');
+          });
+
+          /* ============================================================
+             7. আল্ট্রা-রিয়ালিস্টিক তুষার + মেঘ বৃষ্টি (৭ সেকেন্ড)
+             ============================================================ */
+          const canvas = document.getElementById('snowCanvas');
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+
+          let W, H;
+          function resizeCanvas() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+          }
+          resizeCanvas();
+          window.addEventListener('resize', resizeCanvas);
+
+          const snowflakes = [];
+          const SNOW_COUNT = 260;
+
+          function createSnowflake() {
+            const depth = Math.random();
+            const radius = 0.8 + depth * 3.8;
+            return {
+              x: Math.random() * W,
+              y: Math.random() * H - H,
+              radius: radius,
+              depth: depth,
+              speedY: 0.4 + depth * 2.2 + Math.random() * 0.6,
+              speedX: (Math.random() - 0.5) * 0.8 + depth * 0.4,
+              opacity: 0.35 + depth * 0.6,
+              wobble: Math.random() * Math.PI * 2,
+              wobbleSpeed: 0.01 + Math.random() * 0.02,
+              wobbleAmp: 0.4 + depth * 1.4
+            };
+          }
+          for (let i = 0; i < SNOW_COUNT; i++) snowflakes.push(createSnowflake());
+
+          const clouds = [];
+          const CLOUD_COUNT = 7;
+          function createCloud() {
+            return {
+              x: Math.random() * W,
+              y: Math.random() * H * 0.7 - H * 0.1,
+              size: 180 + Math.random() * 320,
+              speedX: 0.15 + Math.random() * 0.4,
+              opacity: 0.05 + Math.random() * 0.1,
+            };
+          }
+          for (let i = 0; i < CLOUD_COUNT; i++) clouds.push(createCloud());
+
+          function drawSnowflake(f) {
+            const grad = ctx.createRadialGradient(
+              f.x, f.y, 0,
+              f.x, f.y, f.radius * 1.6
+            );
+            const alpha = f.opacity;
+            if (f.depth > 0.6) {
+              grad.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
+              grad.addColorStop(0.5, `rgba(240, 248, 255, ${alpha * 0.9})`);
+              grad.addColorStop(1, `rgba(200, 225, 255, 0)`);
+            } else {
+              grad.addColorStop(0, `rgba(255, 255, 255, ${alpha * 0.85})`);
+              grad.addColorStop(0.6, `rgba(220, 235, 255, ${alpha * 0.6})`);
+              grad.addColorStop(1, `rgba(200, 225, 255, 0)`);
+            }
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.radius * 1.6, 0, Math.PI * 2);
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            if (f.depth > 0.4) {
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, f.radius * 0.45, 0, Math.PI * 2);
+              ctx.fillStyle = `rgba(255, 255, 255, ${alpha * 0.9})`;
+              ctx.fill();
+            }
+          }
+
+          function drawCloud(c) {
+            const grad = ctx.createRadialGradient(
+              c.x, c.y, 0,
+              c.x, c.y, c.size
+            );
+            grad.addColorStop(0, `rgba(245, 250, 255, ${c.opacity})`);
+            grad.addColorStop(0.5, `rgba(230, 240, 252, ${c.opacity * 0.6})`);
+            grad.addColorStop(1, `rgba(220, 235, 250, 0)`);
+            ctx.beginPath();
+            ctx.arc(c.x, c.y, c.size, 0, Math.PI * 2);
+            ctx.fillStyle = grad;
+            ctx.fill();
+          }
+
+          let animFrameId = null;
+          let snowActive = true;
+          let startTime = null;
+          const SNOW_DURATION = 7000;
+
+          function animateSnow(timestamp) {
+            if (!startTime) startTime = timestamp;
+            const elapsed = timestamp - startTime;
+
+            ctx.clearRect(0, 0, W, H);
+
+            clouds.forEach(c => {
+              c.x += c.speedX;
+              if (c.x - c.size > W) {
+                c.x = -c.size;
+                c.y = Math.random() * H * 0.7 - H * 0.1;
+                c.size = 180 + Math.random() * 320;
+                c.opacity = 0.05 + Math.random() * 0.1;
+              }
+              drawCloud(c);
+            });
+
+            snowflakes.forEach(f => {
+              f.y += f.speedY;
+              f.wobble += f.wobbleSpeed;
+              f.x += Math.sin(f.wobble) * f.wobbleAmp * 0.3 + f.speedX;
+              if (f.y > H + 20) { f.y = -20; f.x = Math.random() * W; }
+              if (f.x > W + 20) f.x = -20;
+              if (f.x < -20) f.x = W + 20;
+              drawSnowflake(f);
+            });
+
+            if (elapsed > SNOW_DURATION - 2500 && snowActive) {
+              snowActive = false;
+              canvas.classList.add('fade-out');
+            }
+
+            if (elapsed < SNOW_DURATION) {
+              animFrameId = requestAnimationFrame(animateSnow);
+            } else {
+              cancelAnimationFrame(animFrameId);
+              canvas.style.display = 'none';
+            }
+          }
+
+          animFrameId = requestAnimationFrame(animateSnow);
+        })();
+
+        console.log("MeghNin v16 — Dashboard connected successfully 🌤️⚡");
     </script>
 </body>
 </html>
